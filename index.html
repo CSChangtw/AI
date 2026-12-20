@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI土建工程應用文件總覽</title>
+<meta name="description" content="AI Skill 生成報告的儲存知識庫，收錄AI基礎、土建工程應用、ChatGPT、Claude、Gemini與LINE相關操作手冊與技術文章。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111513);--alt:light-dark(#f4f6f5,#181d1a);--ink:light-dark(#1b201d,#e9eeea);--muted:light-dark(#5d6661,#a2aca6);
+--line:light-dark(#dde2df,#2c332f);--link:light-dark(#7a2fc0,#c9a3ff);--linkbg:light-dark(#f3ebfb,#2a2036);--green:#06c755}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+.top{display:flex;align-items:center;gap:10px;height:56px;padding:0 max(20px,4vw);border-bottom:1px solid var(--line);font-weight:700;font-size:15.5px}
+.top::before{content:"";width:10px;height:22px;border-radius:3px;background:var(--green)}
+main{max-width:1120px;margin:0 auto;padding:36px max(20px,4vw) 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.2;margin:0 0 8px;font-weight:900}
+.sub{color:var(--muted);margin:0 0 24px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+#q{font:inherit;font-size:16px;flex:1 1 220px;max-width:360px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.chip{font:inherit;font-size:14.5px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#q:focus-visible,.chip:focus-visible,td a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.count{color:var(--muted);font-size:14px;margin:0 0 8px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{background:var(--alt);font-weight:700;white-space:nowrap;font-size:15px}
+td.type{white-space:nowrap;color:var(--muted);font-size:14.5px}
+td.file{width:30%}
+td a{color:var(--link);text-decoration:none;font-weight:700;overflow-wrap:anywhere}
+td a:hover{background:var(--linkbg);border-radius:4px}
+td.desc{font-size:15px}
+tr.first td{border-top:2px solid var(--ink)}
+tbody tr:first-child td{border-top:0}
+.empty{display:none;color:var(--muted);padding:16px 0}
+footer{color:var(--muted);font-size:13.5px;margin-top:28px}
+@media(max-width:700px){
+ thead{display:none}
+ tr{display:grid;grid-template-columns:minmax(0,1fr);padding:12px 0;border-bottom:1px solid var(--line)}
+ td{border:0;padding:2px 0}
+ td.file{width:auto;order:1;font-size:16.5px}
+ td.type{order:0;font-size:13.5px}
+ td.desc{order:2}
+ tr.first td{border-top:0}
+}
+</style>
+</head>
+<body>
+<header class="top">AI土建工程應用</header>
+<main>
+<h1>文件總覽</h1>
+<p class="sub">AI Skill 生成報告的儲存知識庫。點選檔案名稱開啟文件。</p>
+
+<div class="tools">
+<input id="q" type="search" placeholder="搜尋檔案名稱或內容" aria-label="搜尋檔案名稱或內容">
+<div id="chips" role="group" aria-label="依類型篩選">
+<button type="button" class="chip" data-t="" aria-pressed="true">全部</button>
+<button type="button" class="chip" data-t="AI基礎與趨勢" aria-pressed="false">AI基礎與趨勢</button>
+<button type="button" class="chip" data-t="土建工程應用" aria-pressed="false">土建工程應用</button>
+<button type="button" class="chip" data-t="ChatGPT與Claude" aria-pressed="false">ChatGPT與Claude</button>
+<button type="button" class="chip" data-t="Gemini" aria-pressed="false">Gemini</button>
+<button type="button" class="chip" data-t="LINE" aria-pressed="false">LINE</button>
+</div>
+</div>
+<p class="count" id="count">共 20 份文件</p>
+
+<div class="tbl">
+<table id="list">
+<thead><tr><th>類型</th><th>檔案名稱</th><th>內容簡介</th></tr></thead>
+<tbody>
+<tr><td class="type">AI基礎與趨勢</td><td class="file"><a href="AI_Timeline.html">AI_Timeline.html</a></td><td class="desc">沿時間軸走過AI發展的八個關鍵時間點，說明每個階段發生的事、關鍵數字與原理，解釋AI為何近年突然變聰明。</td></tr>
+<tr><td class="type">AI基礎與趨勢</td><td class="file"><a href="AI_Hallucination.html">AI_Hallucination.html</a></td><td class="desc">說明AI幻覺「看似合理、其實錯誤」的運作原理，整理六個成因、六個對策與三問檢查法。</td></tr>
+<tr><td class="type">AI基礎與趨勢</td><td class="file"><a href="AI_Engineer.html">AI_Engineer.html</a></td><td class="desc">以律師引用AI捏造判例、模板側壓力公式誤用中國大陸規範等案例，說明工程師使用AI應具備的查證素養與技能。</td></tr>
+<tr><td class="type">AI基礎與趨勢</td><td class="file"><a href="RICS_AI.html">RICS_AI.html</a></td><td class="desc">RICS 2026年研究報告《重新構想AI驅動未來中的營建專業角色》繁體中文譯本，探討AI對工料估算師等營建專業角色的影響。</td></tr>
+<tr><td class="type">土建工程應用</td><td class="file"><a href="AEC_Logger_Agent.html">AEC_Logger_Agent.html</a></td><td class="desc">以施工日誌自動撰寫管理助理為案例，分L0至L7八個階段，引導工程師用Google Antigravity、ChatGPT Codex、Claude Code自行開發工程應用助理。</td></tr>
+<tr><td class="type">土建工程應用</td><td class="file"><a href="AI_MCP.html">AI_MCP.html</a></td><td class="desc">介紹Model Context Protocol（MCP）的定義與三層架構，並以ETABS結構分析軟體示範透過Claude Project與MCP驅動工程軟體。</td></tr>
+<tr><td class="type">土建工程應用</td><td class="file"><a href="Eng-Knowledge.html">Eng-Knowledge.html</a></td><td class="desc">以RAG為原理，提出來源分級、結構化前處理、版次管控、隱私隔離四階段方法，比較在手機上以ChatGPT、Gemini、Claude建置契約法規知識庫。</td></tr>
+<tr><td class="type">土建工程應用</td><td class="file"><a href="Eng-AD_Guide.html">Eng-AD_Guide.html</a></td><td class="desc">建築廣告文宣Skill的安裝與使用指南，說明Gemini、ChatGPT、Claude手機免費版的安裝方式，產出文案時附合規檢核表。</td></tr>
+<tr><td class="type">土建工程應用</td><td class="file"><a href="Nairobi1023.html">Nairobi1023.html</a></td><td class="desc">依事故影片與公開報導，對肯亞奈洛比高層建築倒塌事故作初步技術研判，列出待驗證的倒塌機制（初評版）。</td></tr>
+<tr><td class="type">ChatGPT與Claude</td><td class="file"><a href="ChatGPT_Project_%E5%AE%89%E8%A3%9D%E8%AA%AA%E6%98%8E.html">ChatGPT_Project_安裝說明.html</a></td><td class="desc">在ChatGPT手機App安裝「土建工程問題原因解析與對策研擬」Project，上傳工地照片即可產出原因分析、風險矩陣與對策報告。</td></tr>
+<tr><td class="type">ChatGPT與Claude</td><td class="file"><a href="ChatGPT_Remote.html">ChatGPT_Remote.html</a></td><td class="desc">以Windows 10電腦、Android手機與ChatGPT免費版為例，說明Remote遠端連線的建立步驟、四層防護架構與十一項保密測試。</td></tr>
+<tr><td class="type">ChatGPT與Claude</td><td class="file"><a href="Claude_Project_%E5%AE%89%E8%A3%9D%E8%AA%AA%E6%98%8E.html">Claude_Project_安裝說明.html</a></td><td class="desc">在claude.ai網頁版與桌面版安裝ce-defect土建工程問題解析Project的步驟，含指令檔與10個知識檔的上傳說明。</td></tr>
+<tr><td class="type">ChatGPT與Claude</td><td class="file"><a href="Copywriting_Project_%E5%AE%89%E8%A3%9D%E8%AA%AA%E6%98%8E%E6%9B%B8.html">Copywriting_Project_安裝說明書.html</a></td><td class="desc">將copywriting skill建置為ChatGPT Project，用於撰寫與改寫行銷文案，並依AI Tells清單自我檢查。</td></tr>
+<tr><td class="type">Gemini</td><td class="file"><a href="Gemini_Skill_Guide.html">Gemini_Skill_Guide.html</a></td><td class="desc">說明Gemini技能（Skill）的概念、用途與在手機免費版的建立流程，附兩個可直接複製使用的土建範例。</td></tr>
+<tr><td class="type">Gemini</td><td class="file"><a href="gemini_skill%E5%AE%89%E8%A3%9D%E8%AA%AA%E6%98%8E.html">gemini_skill安裝說明.html</a></td><td class="desc">將ce-defect土建工程問題解析技能安裝為Gemini Skill，提供手機手動建立與電腦上傳zip兩種方式。</td></tr>
+<tr><td class="type">Gemini</td><td class="file"><a href="T11_Gemini_Skill.html">T11_Gemini_Skill.html</a></td><td class="desc">在手機版Gemini貼上GitHub專案網址即可建立新技能，以iso-explode-film等軸爆炸圖專案為例逐步示範。</td></tr>
+<tr><td class="type">Gemini</td><td class="file"><a href="Notebook-%E5%B7%A5%E7%A8%8B%E7%9F%A5%E8%AD%98%E5%BA%AB.html">Notebook-工程知識庫.html</a></td><td class="desc">用Gemini Notebook匯入指定的規範文件建立工程知識庫，讓AI回答時引用正確的版次與條文。</td></tr>
+<tr><td class="type">Gemini</td><td class="file"><a href="Notebook-%E8%AE%80%E6%9B%B8%E5%AD%B8%E7%BF%92%E5%BA%AB.html">Notebook-讀書學習庫.html</a></td><td class="desc">用Gemini Notebook建立讀書學習庫，以三階段做法把讀過的內容變成記得住、用得出的知識。</td></tr>
+<tr><td class="type">LINE</td><td class="file"><a href="Line_OA_Guide.html">Line_OA_Guide.html</a></td><td class="desc">LINE官方帳號申請、設定與應用操作手冊，涵蓋認證流程、後台設定、群發與圖文選單、2026年11月新費率與上線前檢核。</td></tr>
+<tr><td class="type">LINE</td><td class="file"><a href="LINE_Gemini_Agent.html">LINE_Gemini_Agent.html</a></td><td class="desc">以Google Apps Script免費串接LINE官方帳號與Gemini，建立具對話記憶、可操作Google日曆的個人助理。</td></tr>
+</tbody>
+</table>
+</div>
+<p class="empty" id="empty">找不到符合的文件。</p>
+<footer>共 20 份文件，依類型排列。</footer>
+</main>
+<script>
+{
+  const rows = [...document.querySelectorAll('#list tbody tr')];
+  const q = document.getElementById('q'), chips = [...document.querySelectorAll('.chip')];
+  let type = '';
+  const mark = () => {
+    let prev = null;
+    rows.forEach(r => r.classList.remove('first'));
+    rows.filter(r => !r.hidden).forEach(r => { const t = r.cells[0].textContent; if (prev !== null && t !== prev) r.classList.add('first'); prev = t; });
+  };
+  const apply = () => {
+    const k = q.value.trim().toLowerCase();
+    let n = 0;
+    rows.forEach(r => {
+      const ok = (!type || r.cells[0].textContent === type) && (!k || r.textContent.toLowerCase().includes(k));
+      r.hidden = !ok; if (ok) n++;
+    });
+    document.getElementById('count').textContent = (type || k) ? '符合 ' + n + ' 份文件' : '共 ' + rows.length + ' 份文件';
+    document.getElementById('empty').style.display = n ? 'none' : 'block';
+    mark();
+  };
+  q.addEventListener('input', apply);
+  chips.forEach(c => c.addEventListener('click', () => { type = c.dataset.t; chips.forEach(x => x.setAttribute('aria-pressed', x === c)); apply(); }));
+  apply();
+}
+</script>
+</body>
+</html>
