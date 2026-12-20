@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LINE官方帳號操作手冊</title>
+<meta name="claude:search" content="LINE官方帳號的申請、設定與經營操作手冊，分章說明建立帳號、認證、後台設定、群發訊息、圖文選單、費用與上線前檢核。頁面附嵌入式螢幕模擬圖與解說圖，電腦版左側固定目錄、手機版浮動目錄按鈕。版面像一份分章節的軟體操作說明書。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111513);--alt:light-dark(#f4f6f5,#171c19);--panel:light-dark(#ffffff,#161b18);
+--ink:light-dark(#1b201d,#e9eeea);--muted:light-dark(#5d6661,#a2aca6);--line:light-dark(#dde2df,#2c332f);
+--green:#06c755;--greenink:light-dark(#047a37,#4ee08a);--greensoft:light-dark(#e5f8ec,#14301f);
+--term:light-dark(#2348c8,#8eabff);--key:light-dark(#d4410f,#ff8b5e);--link:light-dark(#7a2fc0,#c9a3ff);--code:light-dark(#8a5526,#dcaa76);
+--codebg:light-dark(#f7f1ea,#2a221a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px;overflow-wrap:anywhere}
+code{color:var(--code);background:var(--codebg);font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.9em;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.term{color:var(--term);font-weight:700}
+.key{color:var(--key);font-weight:700}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;justify-content:space-between;height:56px;padding:0 max(20px,env(safe-area-inset-left,0px)) 0 max(20px,env(safe-area-inset-left,0px));background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:15.5px;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.brand::before{content:"";width:10px;height:22px;border-radius:3px;background:var(--green)}
+.doc{color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1320px;margin:0 auto}
+#toc{position:sticky;top:56px;align-self:start;height:calc(100vh - 56px);overflow-y:auto;padding:28px 16px 40px 24px;border-right:1px solid var(--line)}
+#toc h2{font-size:13.5px;color:var(--muted);font-weight:500;margin:0 0 10px 10px;padding:0;border:0;line-height:1.4}
+#toc ol{list-style:none;margin:0;padding:0}
+#toc a{display:block;color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:15px;line-height:1.45}
+#toc ol ol a{font-size:13.5px;color:var(--muted);padding:4px 10px 4px 26px}
+#toc a:hover{background:var(--alt)}
+#toc a.on{background:var(--greensoft);color:var(--greenink);font-weight:700}
+#toc a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--term);outline-offset:2px}
+main{padding:36px clamp(20px,4vw,56px) 80px;max-width:900px}
+.title{padding-bottom:22px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.15;margin:6px 0 12px;font-weight:900}
+.ver{color:var(--muted);font-size:14px;margin:0}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.3;margin:56px 0 12px;font-weight:900;padding-top:8px;border-top:3px solid var(--ink)}
+h2 span,h3 span{color:var(--greenink);margin-right:10px;font-variant-numeric:tabular-nums}
+h3{font-size:19.5px;line-height:1.4;margin:32px 0 8px}
+p{margin:0 0 12px}
+ul,ol{padding-left:1.5em;margin:0 0 14px}
+li{margin:5px 0}
+.note{border:1px solid var(--line);border-left:4px solid var(--key);border-radius:6px;padding:12px 16px;margin:16px 0;background:var(--panel)}
+.note b:first-child{color:var(--key);margin-right:6px}
+.tip{border-left-color:var(--term)}.tip b:first-child{color:var(--term)}
+.tbl{overflow-x:auto;margin:14px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--alt);font-weight:700;white-space:nowrap}
+td:first-child{white-space:nowrap}
+figure{margin:22px 0 10px}
+.shot{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.shot img{display:block;width:100%;height:auto;cursor:zoom-in}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.6}
+figcaption b{color:var(--ink);margin-right:8px}
+.hint{display:none;font-size:13px;color:var(--muted);margin-top:4px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;list-style-position:outside}
+.faq details p{margin:0 0 12px}
+.check{list-style:none;padding:0;display:grid;gap:6px}
+.check label{display:flex;gap:12px;align-items:center;min-height:46px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--panel)}
+.check input{width:20px;height:20px;accent-color:var(--green);flex:none}
+.check input:checked+span{color:var(--muted);text-decoration:line-through}
+.prog{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 14px;font-size:15px}
+.prog i{flex:1 1 160px;max-width:320px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog u{display:block;height:100%;width:0;background:var(--green)}
+button{font:inherit;font-size:14.5px;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.refs li{font-size:15px}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+#fab,#scrim,#tochead{display:none}
+#zoom{position:fixed;inset:0;z-index:50;background:rgba(10,12,11,.86);display:none;overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) 16px 16px}
+#zoom.open{display:block}
+#zoom img{display:block;width:max(100%,900px);max-width:1400px;margin:40px auto 0;background:#fff;border-radius:8px}
+#zoom button{position:fixed;top:12px;right:12px;background:#fff;color:#111}
+@media(max-width:1023px){
+ .layout{display:block}
+ main{margin:0 auto}
+ #toc{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;height:auto;max-height:72vh;border:0;border-radius:16px 16px 0 0;background:var(--panel);padding:8px 16px max(24px,env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(0,0,0,.2);transform:translateY(105%);transition:transform .22s ease;visibility:hidden}
+ #toc.open{transform:none;visibility:visible}
+ #tochead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--panel);padding:8px 0}
+ #tochead h2{margin:0}
+ #toc > h2{display:none}
+ #scrim{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.35)}
+ #scrim.open{display:block}
+ #fab{display:flex;align-items:center;gap:8px;position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:30;height:52px;padding:0 18px;border-radius:26px;border:0;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+ #fab svg{width:18px;height:18px}
+}
+@media(max-width:640px){
+ body{font-size:16px}
+ .doc{display:none}
+ .brand{font-size:15px}
+ .shot img{min-width:600px}
+ .hint{display:block}
+ table{font-size:14px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--muted)}.stack td:empty{display:none}
+}
+@media(prefers-reduced-motion:reduce){#toc{transition:none}html{scroll-behavior:auto}}
+@media print{.top,#toc,#fab{display:none}.layout{display:block}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top">
+<div class="brand">AI土建工程應用•操作手冊</div>
+<div class="doc">LINE官方帳號 申請・設定・應用</div>
+</header>
+
+<div class="layout">
+
+<nav id="toc" aria-label="目錄">
+<div id="tochead"><h2>目錄</h2><button type="button" id="tocclose">關閉</button></div>
+<h2>目錄</h2>
+<ol>
+<li><a href="#s1">1　認識LINE官方帳號</a></li>
+<li><a href="#s2">2　申請前準備</a></li>
+<li><a href="#s3">3　申請帳號</a>
+ <ol><li><a href="#s3-1">3.1 建立一般帳號</a></li><li><a href="#s3-2">3.2 申請認證帳號</a></li></ol></li>
+<li><a href="#s4">4　基本設定</a>
+ <ol><li><a href="#s4-1">4.1 後台選單位置</a></li><li><a href="#s4-2">4.2 設定項目</a></li><li><a href="#s4-3">4.3 聊天與自動回應</a></li></ol></li>
+<li><a href="#s5">5　功能應用</a>
+ <ol><li><a href="#s5-1">5.1 群發訊息與圖文選單</a></li><li><a href="#s5-2">5.2 其他功能</a></li><li><a href="#s5-3">5.3 Messaging API 與 LIFF</a></li></ol></li>
+<li><a href="#s6">6　方案與費用</a></li>
+<li><a href="#s7">7　經營實務</a>
+ <ol><li><a href="#s7-1">7.1 增加好友</a></li><li><a href="#s7-2">7.2 發送頻率與時段</a></li><li><a href="#s7-3">7.3 數據檢視</a></li><li><a href="#s7-4">7.4 避免封鎖與違規</a></li></ol></li>
+<li><a href="#s8">8　常見問題</a></li>
+<li><a href="#s9">9　上線前檢核表</a></li>
+<li><a href="#refs">參考資料</a></li>
+</ol>
+</nav>
+
+<main>
+
+<div class="title">
+<p class="ver">操作手冊｜2026年12月版</p>
+<h1>LINE官方帳號申請、設定與應用</h1>
+<p>本手冊說明LINE官方帳號從申請到日常經營的操作步驟，適用於店家、工作室與專案團隊。內容依作業順序分為申請、設定、應用、經營四個階段，各章附有後台與手機畫面的模擬圖。</p>
+<figure>
+<div class="shot"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NTYgMTUyIiB3aWR0aD0iNzU2IiBoZWlnaHQ9IjE1MiI+PHRpdGxlPuS9nOalrea1geeoi++8mueUs+iri+OAgeioreWumuOAgeaHieeUqOOAgee2k+eHnzwvdGl0bGU+PHN0eWxlPgp0ZXh0e2ZpbGw6IzFkMjQyMDtmb250LWZhbWlseTonTm90byBTYW5zIFRDJywnUGluZ0ZhbmcgVEMnLCdNaWNyb3NvZnQgSmhlbmdIZWknLCdIZWl0aSBUQycsc2Fucy1zZXJpZjtmb250LXNpemU6MTNweH0KLm17ZmlsbDojNWY2ODYzO2ZvbnQtc2l6ZToxMS41cHh9LnN7Zm9udC1zaXplOjExLjVweH0uYntmb250LXdlaWdodDo3MDB9Lmh7Zm9udC1zaXplOjE1cHg7Zm9udC13ZWlnaHQ6NzAwfQouY3t0ZXh0LWFuY2hvcjptaWRkbGV9LmV7dGV4dC1hbmNob3I6ZW5kfQoubG57ZmlsbDpub25lO3N0cm9rZTojYTliMmFkO3N0cm9rZS13aWR0aDoxLjI1fS5sbjF7ZmlsbDpub25lO3N0cm9rZTojYTliMmFkO3N0cm9rZS13aWR0aDoxfQouZ3J7ZmlsbDpub25lO3N0cm9rZTojZTJlNmUzfS5hY3tmaWxsOiNlM2Y3ZWE7c3Ryb2tlOiMwNmM3NTU7c3Ryb2tlLXdpZHRoOjJ9LmFjMXtmaWxsOiNlM2Y3ZWE7c3Ryb2tlOiMwNmM3NTU7c3Ryb2tlLXdpZHRoOjEuMjV9Ci50bntmaWxsOiNlZWYyZWZ9LmFze2ZpbGw6I2UzZjdlYX0uZG90e2ZpbGw6I2RmZTNlMH0uYXJye2ZpbGw6I2E5YjJhZH0ub257ZmlsbDojMDZjNzU1fS5yaW5ne2ZpbGw6bm9uZTtzdHJva2U6IzA2Yzc1NTtzdHJva2Utd2lkdGg6MS4yNX0KLmJpZ3tmb250LXNpemU6MjJweDtmb250LXdlaWdodDo3MDB9LnQxNntmb250LXNpemU6MTZweDtmb250LXdlaWdodDo3MDB9LmJsdWV7ZmlsbDojMjM0OGM4fQo8L3N0eWxlPjxyZWN0IHg9IjAuMCIgeT0iMC4wIiB3aWR0aD0iNzU2LjAiIGhlaWdodD0iMTUyLjAiIGZpbGw9IiNmZmZmZmYiLz48ZGVmcz48bWFya2VyIGlkPSJvIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI2IiBtYXJrZXJIZWlnaHQ9IjYiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj48cGF0aCBjbGFzcz0iYXJyIiBkPSJNMCAwTDEwIDVMMCAxMHoiLz48L21hcmtlcj48L2RlZnM+CjxyZWN0IGNsYXNzPSJhYyIgeD0iMjQiIHk9IjI0IiB3aWR0aD0iMTU2IiBoZWlnaHQ9IjEwNCIgcng9IjEwIi8+CjxyZWN0IGNsYXNzPSJsbiIgeD0iMjA4IiB5PSIyNCIgd2lkdGg9IjE1NiIgaGVpZ2h0PSIxMDQiIHJ4PSIxMCIvPgo8cmVjdCBjbGFzcz0ibG4iIHg9IjM5MiIgeT0iMjQiIHdpZHRoPSIxNTYiIGhlaWdodD0iMTA0IiByeD0iMTAiLz4KPHJlY3QgY2xhc3M9ImxuIiB4PSI1NzYiIHk9IjI0IiB3aWR0aD0iMTU2IiBoZWlnaHQ9IjEwNCIgcng9IjEwIi8+CjxwYXRoIGNsYXNzPSJsbiIgZD0iTTE4MCA3NkgyMDYiIG1hcmtlci1lbmQ9InVybCgjbykiLz48cGF0aCBjbGFzcz0ibG4iIGQ9Ik0zNjQgNzZIMzkwIiBtYXJrZXItZW5kPSJ1cmwoI28pIi8+PHBhdGggY2xhc3M9ImxuIiBkPSJNNTQ4IDc2SDU3NCIgbWFya2VyLWVuZD0idXJsKCNvKSIvPgo8dGV4dCBjbGFzcz0iYyBtIiB4PSIxMDIiIHk9IjUwIj7nrKwz56ugPC90ZXh0Pjx0ZXh0IGNsYXNzPSJjIHQxNiIgeD0iMTAyIiB5PSI3NCI+55Sz6KuLPC90ZXh0Pjx0ZXh0IGNsYXNzPSJjIHMiIHg9IjEwMiIgeT0iOTYiPuW7uueri+S4gOiIrOW4s+iZnzwvdGV4dD48dGV4dCBjbGFzcz0iYyBzIiB4PSIxMDIiIHk9IjExNCI+6ZyA6KaB5pmC55Sz6KuL6KqN6K2JPC90ZXh0Pgo8dGV4dCBjbGFzcz0iYyBtIiB4PSIyODYiIHk9IjUwIj7nrKw056ugPC90ZXh0Pjx0ZXh0IGNsYXNzPSJjIHQxNiIgeD0iMjg2IiB5PSI3NCI+6Kit5a6aPC90ZXh0Pjx0ZXh0IGNsYXNzPSJjIHMiIHg9IjI4NiIgeT0iOTYiPuW4s+iZn+izh+ioiuOAgeWfuuacrOaqlOahiDwvdGV4dD48dGV4dCBjbGFzcz0iYyBzIiB4PSIyODYiIHk9IjExNCI+5q2h6L+O6KiK5oGv44CB6Ieq5YuV5Zue5oeJPC90ZXh0Pgo8dGV4dCBjbGFzcz0iYyBtIiB4PSI0NzAiIHk9IjUwIj7nrKw14oCTNueroDwvdGV4dD48dGV4dCBjbGFzcz0iYyB0MTYiIHg9IjQ3MCIgeT0iNzQiPuaHieeUqDwvdGV4dD48dGV4dCBjbGFzcz0iYyBzIiB4PSI0NzAiIHk9Ijk2Ij7nvqTnmbzjgIHlnJbmlofpgbjllq48L3RleHQ+PHRleHQgY2xhc3M9ImMgcyIgeD0iNDcwIiB5PSIxMTQiPuWEquaDoOWIuOOAgembhum7nuWNoTwvdGV4dD4KPHRleHQgY2xhc3M9ImMgbSIgeD0iNjU0IiB5PSI1MCI+56ysN+eroDwvdGV4dD48dGV4dCBjbGFzcz0iYyB0MTYiIHg9IjY1NCIgeT0iNzQiPue2k+eHnzwvdGV4dD48dGV4dCBjbGFzcz0iYyBzIiB4PSI2NTQiIHk9Ijk2Ij7lsI7mtYHliqDlpb3lj4s8L3RleHQ+PHRleHQgY2xhc3M9ImMgcyIgeD0iNjU0IiB5PSIxMTQiPueci+aVuOaTmuOAgemZjeS9juWwgemOljwvdGV4dD48L3N2Zz4=" alt="作業流程：第3章申請、第4章設定、第5至6章應用、第7章經營" width="756" height="152"></div>
+<figcaption><b>圖0-1</b>本手冊的作業流程與對應章節</figcaption>
+<p class="hint">手機上可左右滑動，或點圖放大。</p>
+</figure>
+<div class="note"><b>注意</b>圖中的店名「小森咖啡」與人名均為虛構範例。模擬畫面依後台功能繪製，實際介面可能略有差異。</div>
+</div>
+
+<section id="s1">
+<h2><span>1</span>認識LINE官方帳號</h2>
+<p><span class="term">LINE官方帳號</span>是LINE提供給店家、品牌與組織使用的經營工具，可以群發訊息給所有好友，也可以和顧客一對一聊天。開設帳號不用錢，<span class="key">費用依每月群發的訊息量計算</span>。</p>
+<p>和個人LINE帳號相比，差別如下：</p>
+<ul>
+<li>個人帳號好友上限約5,000人，官方帳號沒有上限。</li>
+<li>可以設定多位<span class="term">管理員</span>與<span class="term">操作人員</span>一起管理。</li>
+<li>後台已內建群發、分眾、自動回應與數據報表。</li>
+<li>好友之間互相看不到，顧客只和帳號一對一往來。</li>
+</ul>
+<p>帳號分為三種，以帳號名稱旁的盾牌顏色區分：</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>類型</th><th>盾牌</th><th>取得方式</th><th>差異</th></tr></thead>
+<tbody>
+<tr><td><span class="term">一般帳號</span></td><td>灰色</td><td>任何人都可免費申請</td><td>LINE App內搜尋不到，需用QR Code或ID加入</td></tr>
+<tr><td><span class="term">認證帳號</span></td><td>藍色</td><td>一般帳號送審通過</td><td>可被搜尋到，可申請實體海報等推廣資源</td></tr>
+<tr><td><span class="term">企業官方帳號</span></td><td>綠色</td><td>LINE邀請或洽詢業務</td><td>適用知名品牌，有較多曝光與客製服務</td></tr>
+</tbody></table></div>
+<p>一般建議先用一般帳號開始，經營一段時間後再申請認證。</p>
+</section>
+
+<section id="s2">
+<h2><span>2</span>申請前準備</h2>
+<p>申請本身約10分鐘。開始前請先準備：</p>
+<ul>
+<li>一組LINE個人帳號（建議用公司專用手機號碼註冊），或以Email登入的<span class="term">商用帳號</span>。</li>
+<li>帳號名稱，建議用「品牌名＋業態或地區」，例如「小森咖啡｜台中勤美」，<span class="key">20字以內</span>。</li>
+<li>大頭貼：品牌Logo，正方形，<code>640×640</code> 像素以上。</li>
+<li>封面照片：<code>1080×878</code> 像素，放店面或主打商品。</li>
+<li>業種類別、所在地區。</li>
+<li>如要申請認證，另需公司或商號登記資料（統一編號）、營業地址、聯絡電話、官網或社群連結。</li>
+</ul>
+<p>另外建議先決定三件事：</p>
+<ol>
+<li>帳號的主要用途是導購、預約、客服還是會員經營。這會影響之後圖文選單與訊息內容的安排。</li>
+<li>主要對象是既有顧客、潛在顧客或內部會員，以此決定導流方式。</li>
+<li>由誰管理。<span class="key">至少指定兩位管理員</span>，避免唯一的管理帳號遺失後無法登入。</li>
+</ol>
+</section>
+
+<section id="s3">
+<h2><span>3</span>申請帳號</h2>
+<p>一般帳號申請後立即開通。認證帳號要另外送審，約需數個工作天。</p>
+
+<h3 id="s3-1"><span>3.1</span>建立一般帳號</h3>
+<ol>
+<li>開啟 <a href="https://manager.line.biz/">https://manager.line.biz/</a>（<span class="term">LINE Official Account Manager</span>），或下載「LINE Official Account」App。</li>
+<li>點選「建立帳號」，以LINE帳號或商用帳號登入。</li>
+<li>填寫帳號名稱、Email、公司或店家名稱、業種（大類與小類）、經營目的（圖3-1）。</li>
+<li>確認資料、同意服務條款後，按「確認」完成建立。</li>
+<li>進入管理後台，取得帳號的 <span class="term">Basic ID</span>（例如 <code>@123abcde</code>）與加入好友用的QR Code。</li>
+<li>如需好記的ID，可另外購買 <span class="term">Premium ID</span>，例如 <code>@xiaosen</code>。</li>
+</ol>
+<figure>
+<div class="shot"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgNDAgNzYwIDQ1MCIgd2lkdGg9Ijc2MCIgaGVpZ2h0PSI0NTAiPjx0aXRsZT7lu7rnq4vluLPomZ/ooajllq7mqKHmk6znlavpnaLvvJrloavlpb025YCL5qyE5L2N5Lim5oyJ56K66KqNPC90aXRsZT48c3R5bGU+CnRleHR7ZmlsbDojMWQyNDIwO2ZvbnQtZmFtaWx5OidOb3RvIFNhbnMgVEMnLCdQaW5nRmFuZyBUQycsJ01pY3Jvc29mdCBKaGVuZ0hlaScsJ0hlaXRpIFRDJyxzYW5zLXNlcmlmO2ZvbnQtc2l6ZToxM3B4fQoubXtmaWxsOiM1ZjY4NjM7Zm9udC1zaXplOjExLjVweH0uc3tmb250LXNpemU6MTEuNXB4fS5ie2ZvbnQtd2VpZ2h0OjcwMH0uaHtmb250LXNpemU6MTVweDtmb250LXdlaWdodDo3MDB9Ci5je3RleHQtYW5jaG9yOm1pZGRsZX0uZXt0ZXh0LWFuY2hvcjplbmR9Ci5sbntmaWxsOm5vbmU7c3Ryb2tlOiNhOWIyYWQ7c3Ryb2tlLXdpZHRoOjEuMjV9LmxuMXtmaWxsOm5vbmU7c3Ryb2tlOiNhOWIyYWQ7c3Ryb2tlLXdpZHRoOjF9Ci5ncntmaWxsOm5vbmU7c3Ryb2tlOiNlMmU2ZTN9LmFje2ZpbGw6I2UzZjdlYTtzdHJva2U6IzA2Yzc1NTtzdHJva2Utd2lkdGg6Mn0uYWMxe2ZpbGw6I2UzZjdlYTtzdHJva2U6IzA2Yzc1NTtzdHJva2Utd2lkdGg6MS4yNX0KLnRue2ZpbGw6I2VlZjJlZn0uYXN7ZmlsbDojZTNmN2VhfS5kb3R7ZmlsbDojZGZlM2UwfS5hcnJ7ZmlsbDojYTliMmFkfS5vbntmaWxsOiMwNmM3NTV9LnJpbmd7ZmlsbDpub25lO3N0cm9rZTojMDZjNzU1O3N0cm9rZS13aWR0aDoxLjI1fQouYmlne2ZvbnQtc2l6ZToyMnB4O2ZvbnQtd2VpZ2h0OjcwMH0udDE2e2ZvbnQtc2l6ZToxNnB4O2ZvbnQtd2VpZ2h0OjcwMH0uYmx1ZXtmaWxsOiMyMzQ4Yzh9Cjwvc3R5bGU+PHJlY3QgeD0iMC4wIiB5PSI0MC4wIiB3aWR0aD0iNzYwLjAiIGhlaWdodD0iNDUwLjAiIGZpbGw9IiNmZmZmZmYiLz4KPHJlY3QgY2xhc3M9ImxuIiB4PSIyNCIgeT0iNDgiIHdpZHRoPSI3MTIiIGhlaWdodD0iNDI4IiByeD0iMTAiLz4KPGxpbmUgY2xhc3M9ImdyIiB4MT0iMjQiIHkxPSI4NCIgeDI9IjczNiIgeTI9Ijg0Ii8+CjxjaXJjbGUgY2xhc3M9ImRvdCIgY3g9IjQ0IiBjeT0iNjYiIHI9IjUiLz48Y2lyY2xlIGNsYXNzPSJkb3QiIGN4PSI2MCIgY3k9IjY2IiByPSI1Ii8+PGNpcmNsZSBjbGFzcz0iZG90IiBjeD0iNzYiIGN5PSI2NiIgcj0iNSIvPgo8cmVjdCBjbGFzcz0idG4iIHg9IjEwMCIgeT0iNTYiIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAiIHJ4PSIxMCIvPgo8dGV4dCBjbGFzcz0ibSIgeD0iMTE2IiB5PSI3MCI+bWFuYWdlci5saW5lLmJpeiAvIOW7uueri+W4s+iZnzwvdGV4dD4KPHRleHQgY2xhc3M9ImgiIHg9IjY0IiB5PSIxMjQiPuW7uueri0xJTkXlrpjmlrnluLPomZ88L3RleHQ+Cjx0ZXh0IGNsYXNzPSJtIiB4PSI2NCIgeT0iMTQ2Ij7oq4vovLjlhaXluLPomZ/os4foqIrvvIgqIOeCuuW/heWhq++8iTwvdGV4dD4KPGcgY2xhc3M9ImxuMSI+PHJlY3QgeD0iMjMwIiB5PSIxNjUiIHdpZHRoPSI0MjAiIGhlaWdodD0iMzIiIHJ4PSI2Ii8+PHJlY3QgeD0iMjMwIiB5PSIyMDkiIHdpZHRoPSI0MjAiIGhlaWdodD0iMzIiIHJ4PSI2Ii8+PHJlY3QgeD0iMjMwIiB5PSIyNTMiIHdpZHRoPSI0MjAiIGhlaWdodD0iMzIiIHJ4PSI2Ii8+PHJlY3QgeD0iMjMwIiB5PSIyOTciIHdpZHRoPSI0MjAiIGhlaWdodD0iMzIiIHJ4PSI2Ii8+PHJlY3QgeD0iMjMwIiB5PSIzNDEiIHdpZHRoPSI0MjAiIGhlaWdodD0iMzIiIHJ4PSI2Ii8+PHJlY3QgeD0iMjMwIiB5PSIzODUiIHdpZHRoPSI0MjAiIGhlaWdodD0iMzIiIHJ4PSI2Ii8+PC9nPgo8ZyBjbGFzcz0ibG4iPjxwYXRoIGQ9Ik02MjQgMzEwbDYgNmw2IC02Ii8+PHBhdGggZD0iTTYyNCAzNTRsNiA2bDYgLTYiLz48cGF0aCBkPSJNNjI0IDM5OGw2IDZsNiAtNiIvPjwvZz4KPHRleHQgeD0iNjQiIHk9IjE4NiI+5biz6Jmf5ZCN56ixICo8L3RleHQ+PHRleHQgeD0iMjQ0IiB5PSIxODYiPuWwj+ajruWSluWVoe+9nOWPsOS4reWLpOe+jjwvdGV4dD4KPHRleHQgeD0iNjQiIHk9IjIzMCI+6Zu75a2Q6YO15Lu25biz6JmfICo8L3RleHQ+PHRleHQgeD0iMjQ0IiB5PSIyMzAiPnNlcnZpY2VAZXhhbXBsZS5jb208L3RleHQ+Cjx0ZXh0IHg9IjY0IiB5PSIyNzQiPuWFrOWPuO+8j+W6l+WutuWQjeeosTwvdGV4dD48dGV4dCB4PSIyNDQiIHk9IjI3NCI+5bCP5qOu5ZKW5ZWh5pyJ6ZmQ5YWs5Y+4PC90ZXh0Pgo8dGV4dCB4PSI2NCIgeT0iMzE4Ij7mpa3nqK7vvIjlpKfpoZ7vvIkqPC90ZXh0Pjx0ZXh0IHg9IjI0NCIgeT0iMzE4Ij7ppJDlu7PvvI/nvo7po588L3RleHQ+Cjx0ZXh0IHg9IjY0IiB5PSIzNjIiPualreeoru+8iOWwj+mhnu+8iSo8L3RleHQ+PHRleHQgeD0iMjQ0IiB5PSIzNjIiPuWSluWVoeW7szwvdGV4dD4KPHRleHQgeD0iNjQiIHk9IjQwNiI+57aT54ef55uu55qEICo8L3RleHQ+PHRleHQgeD0iMjQ0IiB5PSI0MDYiPuWQuOW8leaWsOmhp+WuouOAgeaPkOWNh+WbnuizvOeOhzwvdGV4dD4KPHRleHQgY2xhc3M9Im0iIHg9IjY0IiB5PSI0NTEiPuW4s+iZn+WQjeeoseS5i+W+jOWPr+WcqOW+jOWPsOS/ruaUuTwvdGV4dD4KPHJlY3QgY2xhc3M9ImFjIiB4PSI1NTAiIHk9IjQyOCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIzNiIgcng9IjgiLz4KPHRleHQgY2xhc3M9ImMgYiIgeD0iNjAwIiB5PSI0NTEiPueiuuiqjTwvdGV4dD4KPC9zdmc+" alt="建立帳號表單模擬畫面，含帳號名稱、電子郵件、公司名稱、業種大類、業種小類、經營目的六個欄位與確認按鈕" width="760" height="450" loading="lazy"></div>
+<figcaption><b>圖3-1</b>建立帳號表單（模擬畫面）。業種與經營目的為下拉選單。</figcaption>
+<p class="hint">手機上可左右滑動，或點圖放大。</p>
+</figure>
+
+<h3 id="s3-2"><span>3.2</span>申請認證帳號</h3>
+<ol>
+<li>在後台進入「設定」→「帳號設定」→「帳號資訊」，找到「認證狀態」。</li>
+<li>點選「申請認證帳號」，填寫公司或商店資料、營業地址、聯絡方式與官網連結。</li>
+<li>送出後等待審核，結果會以Email與後台通知。</li>
+<li>通過後，帳號名稱旁會出現藍色盾牌，並可在LINE內被搜尋到。</li>
+</ol>
+<figure>
+<div class="shot"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgNDQgNzYwIDI1MiIgd2lkdGg9Ijc2MCIgaGVpZ2h0PSIyNTIiPjx0aXRsZT7kuIDoiKzluLPomZ/pgIHlr6npgJrpgY7lvozvvIzljYfntJrngrrol43oibLnm77niYznmoToqo3orYnluLPomZ88L3RpdGxlPjxzdHlsZT4KdGV4dHtmaWxsOiMxZDI0MjA7Zm9udC1mYW1pbHk6J05vdG8gU2FucyBUQycsJ1BpbmdGYW5nIFRDJywnTWljcm9zb2Z0IEpoZW5nSGVpJywnSGVpdGkgVEMnLHNhbnMtc2VyaWY7Zm9udC1zaXplOjEzcHh9Ci5te2ZpbGw6IzVmNjg2Mztmb250LXNpemU6MTEuNXB4fS5ze2ZvbnQtc2l6ZToxMS41cHh9LmJ7Zm9udC13ZWlnaHQ6NzAwfS5oe2ZvbnQtc2l6ZToxNXB4O2ZvbnQtd2VpZ2h0OjcwMH0KLmN7dGV4dC1hbmNob3I6bWlkZGxlfS5le3RleHQtYW5jaG9yOmVuZH0KLmxue2ZpbGw6bm9uZTtzdHJva2U6I2E5YjJhZDtzdHJva2Utd2lkdGg6MS4yNX0ubG4xe2ZpbGw6bm9uZTtzdHJva2U6I2E5YjJhZDtzdHJva2Utd2lkdGg6MX0KLmdye2ZpbGw6bm9uZTtzdHJva2U6I2UyZTZlM30uYWN7ZmlsbDojZTNmN2VhO3N0cm9rZTojMDZjNzU1O3N0cm9rZS13aWR0aDoyfS5hYzF7ZmlsbDojZTNmN2VhO3N0cm9rZTojMDZjNzU1O3N0cm9rZS13aWR0aDoxLjI1fQoudG57ZmlsbDojZWVmMmVmfS5hc3tmaWxsOiNlM2Y3ZWF9LmRvdHtmaWxsOiNkZmUzZTB9LmFycntmaWxsOiNhOWIyYWR9Lm9ue2ZpbGw6IzA2Yzc1NX0ucmluZ3tmaWxsOm5vbmU7c3Ryb2tlOiMwNmM3NTU7c3Ryb2tlLXdpZHRoOjEuMjV9Ci5iaWd7Zm9udC1zaXplOjIycHg7Zm9udC13ZWlnaHQ6NzAwfS50MTZ7Zm9udC1zaXplOjE2cHg7Zm9udC13ZWlnaHQ6NzAwfS5ibHVle2ZpbGw6IzIzNDhjOH0KPC9zdHlsZT48cmVjdCB4PSIwLjAiIHk9IjQ0LjAiIHdpZHRoPSI3NjAuMCIgaGVpZ2h0PSIyNTIuMCIgZmlsbD0iI2ZmZmZmZiIvPgo8ZGVmcz48bWFya2VyIGlkPSJhMiIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNiIgbWFya2VySGVpZ2h0PSI2IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggY2xhc3M9ImFyciIgZD0iTTAgMEwxMCA1TDAgMTB6Ii8+PC9tYXJrZXI+PC9kZWZzPgo8ZyBjbGFzcz0ibG4iIG1hcmtlci1lbmQ9InVybCgjYTIpIj48cGF0aCBkPSJNMTY0IDEzMEgxOTQiIG1hcmtlci1lbmQ9InVybCgjYTIpIi8+PHBhdGggZD0iTTMzNCAxMzBIMzY0IiBtYXJrZXItZW5kPSJ1cmwoI2EyKSIvPjxwYXRoIGQ9Ik01MDQgMTMwSDU0MCIgbWFya2VyLWVuZD0idXJsKCNhMikiLz48cGF0aCBkPSJNNjA0IDE3MlYyMjIiIG1hcmtlci1lbmQ9InVybCgjYTIpIi8+PHBhdGggZD0iTTYwNCA4OFY3MEg0MzRWMTAyIiBtYXJrZXItZW5kPSJ1cmwoI2EyKSIvPjwvZz4KPHJlY3QgY2xhc3M9ImxuIiB4PSIyNCIgeT0iMTAyIiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjU2IiByeD0iOCIvPjx0ZXh0IGNsYXNzPSJjIGIiIHg9Ijk0IiB5PSIxMjgiPuW7uueri+S4gOiIrOW4s+iZnzwvdGV4dD48dGV4dCBjbGFzcz0iYyBtIiB4PSI5NCIgeT0iMTQ2Ij7ngbDoibLnm77niYw8L3RleHQ+CjxyZWN0IGNsYXNzPSJsbiIgeD0iMTk0IiB5PSIxMDIiIHdpZHRoPSIxNDAiIGhlaWdodD0iNTYiIHJ4PSI4Ii8+PHRleHQgY2xhc3M9ImMgYiIgeD0iMjY0IiB5PSIxMjgiPueUs+iri+iqjeitieW4s+iZnzwvdGV4dD48dGV4dCBjbGFzcz0iYyBtIiB4PSIyNjQiIHk9IjE0NiI+6Kit5a6a4oaS5biz6Jmf6LOH6KiKPC90ZXh0Pgo8cmVjdCBjbGFzcz0ibG4iIHg9IjM2NCIgeT0iMTAyIiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjU2IiByeD0iOCIvPjx0ZXh0IGNsYXNzPSJjIGIiIHg9IjQzNCIgeT0iMTI4Ij7loavlr6vlhazlj7jos4fmlpk8L3RleHQ+PHRleHQgY2xhc3M9ImMgbSIgeD0iNDM0IiB5PSIxNDYiPue1see3qOOAgeWcsOWdgOOAgeWumOe2sjwvdGV4dD4KPHBvbHlnb24gY2xhc3M9ImxuIiBwb2ludHM9IjU0MCwxMzAgNjA0LDg4IDY2OCwxMzAgNjA0LDE3MiIvPjx0ZXh0IGNsYXNzPSJjIGIiIHg9IjYwNCIgeT0iMTI4Ij5MSU5F5a+p5qC4PC90ZXh0Pjx0ZXh0IGNsYXNzPSJjIG0iIHg9IjYwNCIgeT0iMTQ1Ij7mlbjlgIvlt6XkvZzlpKk8L3RleHQ+CjxyZWN0IGNsYXNzPSJhYyIgeD0iNTM0IiB5PSIyMjIiIHdpZHRoPSIxNDAiIGhlaWdodD0iNTYiIHJ4PSI4Ii8+PHRleHQgY2xhc3M9ImMgYiIgeD0iNjA0IiB5PSIyNDgiPuWPluW+l+iXjeiJsuebvueJjDwvdGV4dD48dGV4dCBjbGFzcz0iYyBtIiB4PSI2MDQiIHk9IjI2NiI+5Y+v5ZyoTElOReaQnOWwi+WIsDwvdGV4dD4KPHRleHQgY2xhc3M9Im0iIHg9IjYxNCIgeT0iMjAwIj7pgJrpgY48L3RleHQ+Cjx0ZXh0IGNsYXNzPSJjIG0iIHg9IjUxOSIgeT0iNjIiPuacqumAmumBju+8muS/ruato+izh+aWmeW+jOmHjeaWsOmAgeWHujwvdGV4dD4KPC9zdmc+" alt="認證流程圖：建立一般帳號、申請認證帳號、填寫公司資料、LINE審核；通過取得藍色盾牌，未通過修正資料後重新送出" width="760" height="252" loading="lazy"></div>
+<figcaption><b>圖3-2</b>認證帳號的申請與審核流程</figcaption>
+</figure>
+<div class="note"><b>注意</b>常見的退件原因有：資料與實際登記不符、帳號名稱與品牌無關、業種屬於LINE不受理的類別（如部分金融投資、成人或代購服務）。<span class="key">退件不影響一般帳號的使用</span>，修正後可再次申請。</div>
+</section>
+
+<section id="s4">
+<h2><span>4</span>基本設定</h2>
+<p>帳號開通後，請先完成本章的設定再對外宣傳，顧客第一次加入時才會看到完整的帳號資訊。</p>
+
+<h3 id="s4-1"><span>4.1</span>後台選單位置</h3>
+<p>常用的設定集中在左側選單的「主頁」與「設定」兩區（圖4-1）。</p>
+<figure>
+<div class="shot"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgNDQgNzYwIDQ2NiIgd2lkdGg9Ijc2MCIgaGVpZ2h0PSI0NjYiPjx0aXRsZT7luLjnlKjoqK3lrprpg73lnKjlt6blgbTpgbjllq7nmoTkuLvpoIHoiIfoqK3lrprlhanljYA8L3RpdGxlPjxzdHlsZT4KdGV4dHtmaWxsOiMxZDI0MjA7Zm9udC1mYW1pbHk6J05vdG8gU2FucyBUQycsJ1BpbmdGYW5nIFRDJywnTWljcm9zb2Z0IEpoZW5nSGVpJywnSGVpdGkgVEMnLHNhbnMtc2VyaWY7Zm9udC1zaXplOjEzcHh9Ci5te2ZpbGw6IzVmNjg2Mztmb250LXNpemU6MTEuNXB4fS5ze2ZvbnQtc2l6ZToxMS41cHh9LmJ7Zm9udC13ZWlnaHQ6NzAwfS5oe2ZvbnQtc2l6ZToxNXB4O2ZvbnQtd2VpZ2h0OjcwMH0KLmN7dGV4dC1hbmNob3I6bWlkZGxlfS5le3RleHQtYW5jaG9yOmVuZH0KLmxue2ZpbGw6bm9uZTtzdHJva2U6I2E5YjJhZDtzdHJva2Utd2lkdGg6MS4yNX0ubG4xe2ZpbGw6bm9uZTtzdHJva2U6I2E5YjJhZDtzdHJva2Utd2lkdGg6MX0KLmdye2ZpbGw6bm9uZTtzdHJva2U6I2UyZTZlM30uYWN7ZmlsbDojZTNmN2VhO3N0cm9rZTojMDZjNzU1O3N0cm9rZS13aWR0aDoyfS5hYzF7ZmlsbDojZTNmN2VhO3N0cm9rZTojMDZjNzU1O3N0cm9rZS13aWR0aDoxLjI1fQoudG57ZmlsbDojZWVmMmVmfS5hc3tmaWxsOiNlM2Y3ZWF9LmRvdHtmaWxsOiNkZmUzZTB9LmFycntmaWxsOiNhOWIyYWR9Lm9ue2ZpbGw6IzA2Yzc1NX0ucmluZ3tmaWxsOm5vbmU7c3Ryb2tlOiMwNmM3NTU7c3Ryb2tlLXdpZHRoOjEuMjV9Ci5iaWd7Zm9udC1zaXplOjIycHg7Zm9udC13ZWlnaHQ6NzAwfS50MTZ7Zm9udC1zaXplOjE2cHg7Zm9udC13ZWlnaHQ6NzAwfS5ibHVle2ZpbGw6IzIzNDhjOH0KPC9zdHlsZT48cmVjdCB4PSIwLjAiIHk9IjQ0LjAiIHdpZHRoPSI3NjAuMCIgaGVpZ2h0PSI0NjYuMCIgZmlsbD0iI2ZmZmZmZiIvPgo8cmVjdCBjbGFzcz0ibG4iIHg9IjI0IiB5PSI0OCIgd2lkdGg9IjcxMiIgaGVpZ2h0PSI0NDIiIHJ4PSIxMCIvPgo8bGluZSBjbGFzcz0iZ3IiIHgxPSIyMjQiIHkxPSI0OCIgeDI9IjIyNCIgeTI9IjQ5MCIvPjxsaW5lIGNsYXNzPSJnciIgeDE9IjI0IiB5MT0iODQiIHgyPSI3MzYiIHkyPSI4NCIvPgo8dGV4dCBjbGFzcz0iYiIgeD0iNDQiIHk9IjcxIj7lsI/mo67lkpbllaHvvZzlj7DkuK3li6Tnvo48L3RleHQ+Cjx0ZXh0IGNsYXNzPSJtIiB4PSIyNDQiIHk9IjcxIj5tYW5hZ2VyLmxpbmUuYml6PC90ZXh0Pgo8dGV4dCBjbGFzcz0iYiIgeD0iNDQiIHk9IjExOCI+5Li76aCBPC90ZXh0Pgo8dGV4dCB4PSI1NiIgeT0iMTQ0Ij7nvqTnmbzoqIrmga88L3RleHQ+Cjx0ZXh0IGNsYXNzPSJtIiB4PSI1NiIgeT0iMTcyIj7ogYrlpKnlrqTnm7jpl5w8L3RleHQ+CjxyZWN0IGNsYXNzPSJhYzEiIHg9IjM2IiB5PSIxODIiIHdpZHRoPSIxODAiIGhlaWdodD0iMjYiIHJ4PSI2Ii8+Cjx0ZXh0IGNsYXNzPSJiIiB4PSI2OCIgeT0iMjAwIj7liqDlhaXlpb3lj4vnmoTmraHov47oqIrmga88L3RleHQ+Cjx0ZXh0IHg9IjY4IiB5PSIyMjgiPuiHquWLleWbnuaHieioiuaBrzwvdGV4dD4KPHRleHQgeD0iNjgiIHk9IjI1NCI+5ZyW5paH6YG45ZauPC90ZXh0Pgo8dGV4dCB4PSI1NiIgeT0iMjgyIj7lhKrmg6DliLg8L3RleHQ+PHRleHQgeD0iNTYiIHk9IjMwOCI+6ZuG6bue5Y2hPC90ZXh0Pjx0ZXh0IHg9IjU2IiB5PSIzMzQiPuWIhuaekDwvdGV4dD4KPHRleHQgY2xhc3M9ImIiIHg9IjQ0IiB5PSIzNzIiPuioreWumjwvdGV4dD4KPHRleHQgeD0iNTYiIHk9IjM5OCI+5biz6Jmf6Kit5a6aPC90ZXh0Pjx0ZXh0IHg9IjU2IiB5PSI0MjQiPuWbnuaHieioreWumjwvdGV4dD48dGV4dCB4PSI1NiIgeT0iNDUwIj7mrIrpmZDnrqHnkIY8L3RleHQ+PHRleHQgeD0iNTYiIHk9IjQ3NiI+TWVzc2FnaW5nIEFQSTwvdGV4dD4KPHRleHQgY2xhc3M9ImgiIHg9IjI1MiIgeT0iMTIyIj7liqDlhaXlpb3lj4vnmoTmraHov47oqIrmga88L3RleHQ+Cjx0ZXh0IGNsYXNzPSJtIGUiIHg9IjcwOCIgeT0iMTIyIj7oqIrmga/moYYgMS81PC90ZXh0Pgo8cmVjdCBjbGFzcz0ibG4iIHg9IjI1MiIgeT0iMTQyIiB3aWR0aD0iNDU2IiBoZWlnaHQ9IjEzNiIgcng9IjgiLz4KPHRleHQgeD0iMjcyIiB5PSIxNzIiPu+8u+WlveWPi+WQjeeose+8ve+8jOWXqO+8geaEn+isneWKoOWFpeWwj+ajruWSluWVoTwvdGV4dD4KPHRleHQgeD0iMjcyIiB5PSIxOTYiPumAmeijoeacg+WIhuS6q+aWsOWTgeiIh+acg+WToeWwiOWxrOWEquaDoOOAgjwvdGV4dD4KPHRleHQgeD0iMjcyIiB5PSIyMjAiPum7numBuOS4i+aWuemBuOWWruOAjOacrOaciOWEquaDoOOAje+8jOmgmOWPlummluizvDnmipjliLg8L3RleHQ+Cjx0ZXh0IGNsYXNzPSJtIiB4PSIyNzIiIHk9IjI2MiI+5Y+v5o+S5YWl5aW95Y+L5ZCN56ix44CB6KGo5oOF6LK844CB5ZyW54mH5oiW5YSq5oOg5Yi4PC90ZXh0Pgo8cmVjdCBjbGFzcz0idG4gbG4xIiB4PSIyNTIiIHk9IjI5NCIgd2lkdGg9IjQ1NiIgaGVpZ2h0PSI3MiIgcng9IjgiIHN0cm9rZS1kYXNoYXJyYXk9IjQgNCIvPgo8dGV4dCBjbGFzcz0iYiIgeD0iMjcyIiB5PSIzMjQiPuioiuaBr+ahhiAy77ya5YSq5oOg5Yi4PC90ZXh0Pgo8dGV4dCBjbGFzcz0ibSIgeD0iMjcyIiB5PSIzNDgiPuWKoOWlveWPi+emru+9nOmmluizvDnmipjliLjvvIjmnInmlYjmnJ/pmZAzMOWkqe+8iTwvdGV4dD4KPHJlY3QgY2xhc3M9ImxuIiB4PSIyNTIiIHk9IjM4MiIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIzMiIgcng9IjgiLz48dGV4dCBjbGFzcz0iYyIgeD0iMzEyIiB5PSI0MDMiPu+8iyDmlrDlop7oqIrmga/moYY8L3RleHQ+CjxyZWN0IGNsYXNzPSJhYyIgeD0iNTg4IiB5PSI0MzgiIHdpZHRoPSIxMjAiIGhlaWdodD0iMzYiIHJ4PSI4Ii8+PHRleHQgY2xhc3M9ImMgYiIgeD0iNjQ4IiB5PSI0NjEiPuWEsuWtmOiuiuabtDwvdGV4dD4KPC9zdmc+" alt="管理後台模擬畫面：左側選單含主頁與設定兩區，右側為加入好友的歡迎訊息編輯頁" width="760" height="466" loading="lazy"></div>
+<figcaption><b>圖4-1</b>管理後台選單與「加入好友的歡迎訊息」編輯頁（模擬畫面）。每則最多5個訊息框，第2框可放優惠券。</figcaption>
+<p class="hint">手機上可左右滑動，或點圖放大。</p>
+</figure>
+
+<h3 id="s4-2"><span>4.2</span>設定項目</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>項目</th><th>後台位置</th><th>設定方式</th></tr></thead>
+<tbody>
+<tr><td><span class="term">帳號資訊</span></td><td>主頁 → 帳號資訊</td><td>名稱、大頭貼、<span class="term">狀態消息</span>。狀態消息20字內，寫當期活動，例如「加好友領首購9折」</td></tr>
+<tr><td><span class="term">基本檔案</span></td><td>主頁 → 基本檔案</td><td>加入營業時間、地址、電話、官網、優惠券等區塊</td></tr>
+<tr><td><span class="term">歡迎訊息</span></td><td>主頁 → 聊天室相關 → 加入好友的歡迎訊息</td><td>感謝加入、說明帳號會提供什麼、附一個可以馬上點的動作（領券或點選單）</td></tr>
+<tr><td><span class="term">自動回應</span></td><td>主頁 → 聊天室相關 → 自動回應訊息</td><td>以關鍵字回覆營業時間、價格、地址等常見問題，可指定回應時段</td></tr>
+<tr><td><span class="term">回應模式</span></td><td>設定 → 回應設定</td><td>開啟「聊天」由真人回覆，非營業時間搭配自動回應</td></tr>
+<tr><td><span class="term">權限管理</span></td><td>設定 → 權限管理</td><td>依職務指派管理員或操作人員。<span class="key">人員離職當天即移除權限</span></td></tr>
+</tbody></table></div>
+
+<h3 id="s4-3"><span>4.3</span>聊天與自動回應</h3>
+<ul>
+<li>在「LINE Official Account」App 開啟通知，避免漏接訊息。</li>
+<li>用<span class="term">標籤</span>與<span class="term">筆記</span>記下顧客需求，之後分眾群發會用到。</li>
+<li>把常用回覆存成<span class="term">預設訊息</span>，不同人回覆時說法一致。</li>
+<li>營業時間外用自動回應告知何時回覆。</li>
+</ul>
+<figure>
+<div class="shot"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgNDggNzYwIDQ3MCIgd2lkdGg9Ijc2MCIgaGVpZ2h0PSI0NzAiPjx0aXRsZT7lpb3lj4vliqDlhaXmmYLlhYjmlLbliLDmraHov47oqIrmga/vvIzluLjopovllY/poYznlLHoh6rli5Xlm57mh4nljbPmmYLlm57opoY8L3RpdGxlPjxzdHlsZT4KdGV4dHtmaWxsOiMxZDI0MjA7Zm9udC1mYW1pbHk6J05vdG8gU2FucyBUQycsJ1BpbmdGYW5nIFRDJywnTWljcm9zb2Z0IEpoZW5nSGVpJywnSGVpdGkgVEMnLHNhbnMtc2VyaWY7Zm9udC1zaXplOjEzcHh9Ci5te2ZpbGw6IzVmNjg2Mztmb250LXNpemU6MTEuNXB4fS5ze2ZvbnQtc2l6ZToxMS41cHh9LmJ7Zm9udC13ZWlnaHQ6NzAwfS5oe2ZvbnQtc2l6ZToxNXB4O2ZvbnQtd2VpZ2h0OjcwMH0KLmN7dGV4dC1hbmNob3I6bWlkZGxlfS5le3RleHQtYW5jaG9yOmVuZH0KLmxue2ZpbGw6bm9uZTtzdHJva2U6I2E5YjJhZDtzdHJva2Utd2lkdGg6MS4yNX0ubG4xe2ZpbGw6bm9uZTtzdHJva2U6I2E5YjJhZDtzdHJva2Utd2lkdGg6MX0KLmdye2ZpbGw6bm9uZTtzdHJva2U6I2UyZTZlM30uYWN7ZmlsbDojZTNmN2VhO3N0cm9rZTojMDZjNzU1O3N0cm9rZS13aWR0aDoyfS5hYzF7ZmlsbDojZTNmN2VhO3N0cm9rZTojMDZjNzU1O3N0cm9rZS13aWR0aDoxLjI1fQoudG57ZmlsbDojZWVmMmVmfS5hc3tmaWxsOiNlM2Y3ZWF9LmRvdHtmaWxsOiNkZmUzZTB9LmFycntmaWxsOiNhOWIyYWR9Lm9ue2ZpbGw6IzA2Yzc1NX0ucmluZ3tmaWxsOm5vbmU7c3Ryb2tlOiMwNmM3NTU7c3Ryb2tlLXdpZHRoOjEuMjV9Ci5iaWd7Zm9udC1zaXplOjIycHg7Zm9udC13ZWlnaHQ6NzAwfS50MTZ7Zm9udC1zaXplOjE2cHg7Zm9udC13ZWlnaHQ6NzAwfS5ibHVle2ZpbGw6IzIzNDhjOH0KPC9zdHlsZT48cmVjdCB4PSIwLjAiIHk9IjQ4LjAiIHdpZHRoPSI3NjAuMCIgaGVpZ2h0PSI0NzAuMCIgZmlsbD0iI2ZmZmZmZiIvPgo8cmVjdCBjbGFzcz0ibG4iIHg9IjU2IiB5PSI1NiIgd2lkdGg9IjI4MCIgaGVpZ2h0PSI0MjAiIHJ4PSIyNCIvPjxsaW5lIGNsYXNzPSJnciIgeDE9IjU2IiB5MT0iMTA0IiB4Mj0iMzM2IiB5Mj0iMTA0Ii8+PGxpbmUgY2xhc3M9ImdyIiB4MT0iNTYiIHkxPSI0MzYiIHgyPSIzMzYiIHkyPSI0MzYiLz4KPHRleHQgY2xhc3M9ImMgYiIgeD0iMTk2IiB5PSI4NiI+5bCP5qOu5ZKW5ZWh772c5Y+w5Lit5Yuk576OPC90ZXh0Pgo8dGV4dCBjbGFzcz0iYyBtIiB4PSIxOTYiIHk9IjEyOCI+5L2g5bey5bCH5bCP5qOu5ZKW5ZWh5Yqg5YWl5aW95Y+LPC90ZXh0Pgo8cmVjdCBjbGFzcz0idG4iIHg9IjcyIiB5PSIxNDIiIHdpZHRoPSIyMzYiIGhlaWdodD0iODAiIHJ4PSIxMiIvPgo8dGV4dCB4PSI4NiIgeT0iMTY2Ij7njovlsI/mmI7vvIzll6jvvIHmhJ/orJ3liqDlhaXlsI/mo67lkpbllaE8L3RleHQ+Cjx0ZXh0IHg9Ijg2IiB5PSIxODgiPumAmeijoeacg+WIhuS6q+aWsOWTgeiIh+acg+WToeWEquaDoOOAgjwvdGV4dD4KPHRleHQgeD0iODYiIHk9IjIxMCI+6bue6YG45Zau44CM5pys5pyI5YSq5oOg44CN6aCY5Y+WOeaKmOWIuDwvdGV4dD4KPHJlY3QgY2xhc3M9ImxuMSIgeD0iNzIiIHk9IjIzNCIgd2lkdGg9IjIzNiIgaGVpZ2h0PSIxMDAiIHJ4PSIxMiIvPgo8dGV4dCBjbGFzcz0ibSIgeD0iODgiIHk9IjI1OCI+5Yqg5aW95Y+L56au772c5pyJ5pWI5pyf6ZmQMzDlpKk8L3RleHQ+Cjx0ZXh0IGNsYXNzPSJoIiB4PSI4OCIgeT0iMjg0Ij7pppbos7w55oqY5Yi4PC90ZXh0Pgo8cmVjdCBjbGFzcz0iYWMxIiB4PSI4OCIgeT0iMjk4IiB3aWR0aD0iMjA0IiBoZWlnaHQ9IjI2IiByeD0iOCIvPjx0ZXh0IGNsYXNzPSJjIGIiIHg9IjE5MCIgeT0iMzE1Ij7nq4vljbPpoJjlj5Y8L3RleHQ+Cjx0ZXh0IGNsYXNzPSJtIiB4PSI3NiIgeT0iNDYwIj7ovLjlhaXoqIrmga88L3RleHQ+CjxyZWN0IGNsYXNzPSJsbiIgeD0iNDI0IiB5PSI1NiIgd2lkdGg9IjI4MCIgaGVpZ2h0PSI0MjAiIHJ4PSIyNCIvPjxsaW5lIGNsYXNzPSJnciIgeDE9IjQyNCIgeTE9IjEwNCIgeDI9IjcwNCIgeTI9IjEwNCIvPjxsaW5lIGNsYXNzPSJnciIgeDE9IjQyNCIgeTE9IjQzNiIgeDI9IjcwNCIgeTI9IjQzNiIvPgo8dGV4dCBjbGFzcz0iYyBiIiB4PSI1NjQiIHk9Ijg2Ij7lsI/mo67lkpbllaHvvZzlj7DkuK3li6Tnvo48L3RleHQ+CjxyZWN0IGNsYXNzPSJhcyIgeD0iNTc2IiB5PSIxMjAiIHdpZHRoPSIxMTIiIGhlaWdodD0iMzYiIHJ4PSIxMiIvPjx0ZXh0IGNsYXNzPSJjIiB4PSI2MzIiIHk9IjE0MyI+54ef5qWt5pmC6ZaT77yfPC90ZXh0Pgo8cmVjdCBjbGFzcz0idG4iIHg9IjQ0MCIgeT0iMTY4IiB3aWR0aD0iMjM2IiBoZWlnaHQ9IjgwIiByeD0iMTIiLz4KPHRleHQgeD0iNDU0IiB5PSIxOTIiPueHn+alreaZgumWk++8muavj+aXpSAwODowMOKAkzIwOjAwPC90ZXh0Pgo8dGV4dCB4PSI0NTQiIHk9IjIxNCI+5q+P6YCx5LqM5YWs5LyRPC90ZXh0Pgo8dGV4dCB4PSI0NTQiIHk9IjIzNiI+5Zyw5Z2A6KuL6bue6YG45Zau44CM6ZaA5biC6LOH6KiK44CNPC90ZXh0Pgo8cmVjdCBjbGFzcz0iYXMiIHg9IjU0NCIgeT0iMjY2IiB3aWR0aD0iMTQ0IiBoZWlnaHQ9IjM2IiByeD0iMTIiLz48dGV4dCBjbGFzcz0iYyIgeD0iNjE2IiB5PSIyODkiPuWPr+S7pemgkOe0hOWMheWgtOWXju+8nzwvdGV4dD4KPHJlY3QgY2xhc3M9InRuIiB4PSI0NDAiIHk9IjMxNCIgd2lkdGg9IjIzNiIgaGVpZ2h0PSI1OCIgcng9IjEyIi8+Cjx0ZXh0IHg9IjQ1NCIgeT0iMzM4Ij7mlLbliLDvvIHlsIjkurrlsIfmlrznh5/mpa3mmYLplpM8L3RleHQ+Cjx0ZXh0IHg9IjQ1NCIgeT0iMzYwIj7lhaflm57opobmgqjvvIzoq4vnqI3lgJnjgII8L3RleHQ+Cjx0ZXh0IGNsYXNzPSJtIiB4PSI0NDQiIHk9IjQ2MCI+6Ly45YWl6KiK5oGvPC90ZXh0Pgo8dGV4dCBjbGFzcz0iYyBiIiB4PSIxOTYiIHk9IjUwNCI+4pGgIOWKoOWFpeWlveWPi+eahOatoei/juioiuaBrzwvdGV4dD4KPHRleHQgY2xhc3M9ImMgYiIgeD0iNTY0IiB5PSI1MDQiPuKRoSDoh6rli5Xlm57mh4nvvJrpl5zpjbXlrZfoiIfpnZ7nh5/mpa3mmYLplpM8L3RleHQ+Cjwvc3ZnPg==" alt="兩支手機模擬畫面：左為加入好友後收到的歡迎訊息與首購9折券，右為關鍵字營業時間的自動回應與非營業時間的預設回覆" width="760" height="470" loading="lazy"></div>
+<figcaption><b>圖4-2</b>顧客手機上看到的歡迎訊息（左）與自動回應（右）。右圖下方為非營業時間的預設回覆。</figcaption>
+<p class="hint">手機上可左右滑動，或點圖放大。</p>
+</figure>
+</section>
+
+<section id="s5">
+<h2><span>5</span>功能應用</h2>
+
+<h3 id="s5-1"><span>5.1</span>群發訊息與圖文選單</h3>
+<p>這兩項是最常用的功能。<span class="term">群發訊息</span>一次推播給全部或篩選後的好友；<span class="term">圖文選單</span>固定在聊天室下方，好友隨時可以點。</p>
+<figure>
+<div class="shot"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgNDggNzYwIDQ4NiIgd2lkdGg9Ijc2MCIgaGVpZ2h0PSI0ODYiPjx0aXRsZT7nvqTnmbzoqIrmga/lh7rnj77lnKjogYrlpKnlrqTvvIzlnJbmlofpgbjllq7lm7rlrprlnKjkuIvmlrk8L3RpdGxlPjxzdHlsZT4KdGV4dHtmaWxsOiMxZDI0MjA7Zm9udC1mYW1pbHk6J05vdG8gU2FucyBUQycsJ1BpbmdGYW5nIFRDJywnTWljcm9zb2Z0IEpoZW5nSGVpJywnSGVpdGkgVEMnLHNhbnMtc2VyaWY7Zm9udC1zaXplOjEzcHh9Ci5te2ZpbGw6IzVmNjg2Mztmb250LXNpemU6MTEuNXB4fS5ze2ZvbnQtc2l6ZToxMS41cHh9LmJ7Zm9udC13ZWlnaHQ6NzAwfS5oe2ZvbnQtc2l6ZToxNXB4O2ZvbnQtd2VpZ2h0OjcwMH0KLmN7dGV4dC1hbmNob3I6bWlkZGxlfS5le3RleHQtYW5jaG9yOmVuZH0KLmxue2ZpbGw6bm9uZTtzdHJva2U6I2E5YjJhZDtzdHJva2Utd2lkdGg6MS4yNX0ubG4xe2ZpbGw6bm9uZTtzdHJva2U6I2E5YjJhZDtzdHJva2Utd2lkdGg6MX0KLmdye2ZpbGw6bm9uZTtzdHJva2U6I2UyZTZlM30uYWN7ZmlsbDojZTNmN2VhO3N0cm9rZTojMDZjNzU1O3N0cm9rZS13aWR0aDoyfS5hYzF7ZmlsbDojZTNmN2VhO3N0cm9rZTojMDZjNzU1O3N0cm9rZS13aWR0aDoxLjI1fQoudG57ZmlsbDojZWVmMmVmfS5hc3tmaWxsOiNlM2Y3ZWF9LmRvdHtmaWxsOiNkZmUzZTB9LmFycntmaWxsOiNhOWIyYWR9Lm9ue2ZpbGw6IzA2Yzc1NX0ucmluZ3tmaWxsOm5vbmU7c3Ryb2tlOiMwNmM3NTU7c3Ryb2tlLXdpZHRoOjEuMjV9Ci5iaWd7Zm9udC1zaXplOjIycHg7Zm9udC13ZWlnaHQ6NzAwfS50MTZ7Zm9udC1zaXplOjE2cHg7Zm9udC13ZWlnaHQ6NzAwfS5ibHVle2ZpbGw6IzIzNDhjOH0KPC9zdHlsZT48cmVjdCB4PSIwLjAiIHk9IjQ4LjAiIHdpZHRoPSI3NjAuMCIgaGVpZ2h0PSI0ODYuMCIgZmlsbD0iI2ZmZmZmZiIvPgo8ZGVmcz48bWFya2VyIGlkPSJhNSIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNiIgbWFya2VySGVpZ2h0PSI2IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggY2xhc3M9ImFyciIgZD0iTTAgMEwxMCA1TDAgMTB6Ii8+PC9tYXJrZXI+PC9kZWZzPgo8cmVjdCBjbGFzcz0ibG4iIHg9IjQwIiB5PSI1NiIgd2lkdGg9IjI4MCIgaGVpZ2h0PSI0NjQiIHJ4PSIyNCIvPjxsaW5lIGNsYXNzPSJnciIgeDE9IjQwIiB5MT0iMTAwIiB4Mj0iMzIwIiB5Mj0iMTAwIi8+Cjx0ZXh0IGNsYXNzPSJjIGIiIHg9IjE4MCIgeT0iODQiPuWwj+ajruWSluWVoe+9nOWPsOS4reWLpOe+jjwvdGV4dD4KPHJlY3QgY2xhc3M9ImxuMSIgeD0iNTYiIHk9IjExNiIgd2lkdGg9IjI0OCIgaGVpZ2h0PSIyMDgiIHJ4PSIxMiIvPgo8cGF0aCBjbGFzcz0idG4iIGQ9Ik01NiAyMzZWMTI4YTEyIDEyIDAgMCAxIDEyIC0xMkgyOTJhMTIgMTIgMCAwIDEgMTIgMTJWMjM2eiIvPgo8dGV4dCBjbGFzcz0iYyBoIiB4PSIxODAiIHk9IjE3MCI+5Yas5a2j5paw5ZOB772c54Sm57OW6IKJ5qGC5ou/6ZC1PC90ZXh0Pgo8dGV4dCBjbGFzcz0iYyBtIiB4PSIxODAiIHk9IjE5NCI+5ZWG5ZOB5ZyW54mH5Y2APC90ZXh0Pgo8dGV4dCB4PSI3MiIgeT0iMjYyIj4xMi8yMOWJjeWKoOizvOeUnOm7nuS6q+WNiuWDuTwvdGV4dD4KPHJlY3QgY2xhc3M9ImFjMSIgeD0iNzIiIHk9IjI3OCIgd2lkdGg9IjIxNiIgaGVpZ2h0PSIzMiIgcng9IjgiLz48dGV4dCBjbGFzcz0iYyBiIiB4PSIxODAiIHk9IjI5OSI+55yL5paw5ZOBPC90ZXh0Pgo8cmVjdCBjbGFzcz0iYXMgbG4xIiB4PSI0MCIgeT0iMzQwIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE0OCIvPgo8ZyBjbGFzcz0ibG4xIj48bGluZSB4MT0iMTMzLjMiIHkxPSIzNDAiIHgyPSIxMzMuMyIgeTI9IjQ4OCIvPjxsaW5lIHgxPSIyMjYuNyIgeTE9IjM0MCIgeDI9IjIyNi43IiB5Mj0iNDg4Ii8+PGxpbmUgeDE9IjQwIiB5MT0iNDE0IiB4Mj0iMzIwIiB5Mj0iNDE0Ii8+PC9nPgo8dGV4dCBjbGFzcz0iYyIgeD0iODYuNyIgeT0iMzgxIj7lrpjntrLllYbln448L3RleHQ+PHRleHQgY2xhc3M9ImMiIHg9IjE4MCIgeT0iMzgxIj7nt5rkuIrpoJDntIQ8L3RleHQ+PHRleHQgY2xhc3M9ImMiIHg9IjI3My4zIiB5PSIzODEiPuacrOaciOWEquaDoDwvdGV4dD4KPHRleHQgY2xhc3M9ImMiIHg9Ijg2LjciIHk9IjQ1NSI+6ZuG6bue5Y2hPC90ZXh0Pjx0ZXh0IGNsYXNzPSJjIiB4PSIxODAiIHk9IjQ1NSI+6ZaA5biC6LOH6KiKPC90ZXh0Pjx0ZXh0IGNsYXNzPSJjIiB4PSIyNzMuMyIgeT0iNDU1Ij7oga/ntaHlrqLmnI08L3RleHQ+Cjx0ZXh0IGNsYXNzPSJjIG0iIHg9IjE4MCIgeT0iNTA4Ij7pgbjllq4g4payPC90ZXh0Pgo8cGF0aCBjbGFzcz0ibG4iIGQ9Ik0zMDQgMjIwSDM2MFYxNzJINDAwIiBtYXJrZXItZW5kPSJ1cmwoI2E1KSIvPjxwYXRoIGNsYXNzPSJsbiIgZD0iTTMyMCA0MTRINDAwIiBtYXJrZXItZW5kPSJ1cmwoI2E1KSIvPgo8cmVjdCBjbGFzcz0ibG4iIHg9IjQwMCIgeT0iMTE2IiB3aWR0aD0iMzM2IiBoZWlnaHQ9IjExMiIgcng9IjgiLz4KPHRleHQgY2xhc3M9ImIiIHg9IjQxNiIgeT0iMTQyIj7nvqTnmbzoqIrmga88L3RleHQ+Cjx0ZXh0IGNsYXNzPSJzIiB4PSI0MTYiIHk9IjE2NiI+5ZyW54mH77yL55+t5paH5qGI77yLMeWAi+S4u+imgeaMiemIlTwvdGV4dD4KPHRleHQgY2xhc3M9InMiIHg9IjQxNiIgeT0iMTg4Ij7mr4/liYfmnIDlpJoz5YCL6KiK5oGv5qGG77yM5Y+v6aCQ57SE55m86YCBPC90ZXh0Pgo8dGV4dCBjbGFzcz0icyIgeD0iNDE2IiB5PSIyMTAiPuWPr+S+neWxrOaAp+aIluaomeexpOWIhuecvu+8jOevgOecgeWJh+aVuDwvdGV4dD4KPHJlY3QgY2xhc3M9ImxuIiB4PSI0MDAiIHk9IjM0MCIgd2lkdGg9IjMzNiIgaGVpZ2h0PSIxMzQiIHJ4PSI4Ii8+Cjx0ZXh0IGNsYXNzPSJiIiB4PSI0MTYiIHk9IjM2NiI+5ZyW5paH6YG45ZauPC90ZXh0Pgo8dGV4dCBjbGFzcz0icyIgeD0iNDE2IiB5PSIzOTAiPuWbuuWumuWcqOiBiuWkqeWupOS4i+aWue+8jOWlveWPi+maqOaZguWPr+m7njwvdGV4dD4KPHRleHQgY2xhc3M9InMiIHg9IjQxNiIgeT0iNDEyIj7lpKflsLrlr7ggMjUwMMOXMTY4NiDlg4/ntKDvvIjmnIDlpJo25qC877yJPC90ZXh0Pgo8dGV4dCBjbGFzcz0icyIgeD0iNDE2IiB5PSI0MzQiPuWwj+WwuuWvuCAyNTAww5c4NDMg5YOP57Sg77yI5pyA5aSaM+agvO+8iTwvdGV4dD4KPHRleHQgY2xhc3M9InMiIHg9IjQxNiIgeT0iNDU2Ij7lj6/oqK3lrprpoJDoqK3lsZXplovmiJbmlLblkIg8L3RleHQ+Cjwvc3ZnPg==" alt="手機模擬畫面：聊天室中的群發訊息卡片與下方六格圖文選單，右側附說明" width="760" height="486" loading="lazy"></div>
+<figcaption><b>圖5-1</b>群發訊息與圖文選單在好友手機上的樣子（模擬畫面）。圖文選單每一格可連到網址、送出文字、優惠券或集點卡。</figcaption>
+<p class="hint">手機上可左右滑動，或點圖放大。</p>
+</figure>
+<ul>
+<li>每則群發<span class="key">最多3個訊息框</span>，可設定預約時間。</li>
+<li>圖文選單大尺寸 <code>2500×1686</code> 像素（最多6格），小尺寸 <code>2500×843</code> 像素（最多3格）。</li>
+<li>選單放4到6個最常用的入口即可，例如官網、預約、優惠、客服。</li>
+</ul>
+
+<h3 id="s5-2"><span>5.2</span>其他功能</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>功能</th><th>用途</th><th>使用說明</th></tr></thead>
+<tbody>
+<tr><td><span class="term">分眾群發</span></td><td>依性別、年齡、地區、加入期間、標籤發送</td><td>只發給相關的人，可減少則數與封鎖</td></tr>
+<tr><td><span class="term">多頁訊息</span></td><td>左右滑動的卡片式訊息</td><td>一次展示多項商品，每頁可放按鈕</td></tr>
+<tr><td><span class="term">優惠券</span></td><td>折扣、贈品、現金抵用</td><td>設定期限與數量上限，可當加好友誘因</td></tr>
+<tr><td><span class="term">集點卡</span></td><td>消費集點</td><td>店員出示QR Code給點，設定集滿與中途獎勵</td></tr>
+<tr><td><span class="term">LINE VOOM</span></td><td>動態貼文與短影音</td><td>不計入訊息則數，適合日常內容</td></tr>
+<tr><td><span class="term">問卷調查</span></td><td>收集意見與好友屬性</td><td>填答後可自動貼標籤</td></tr>
+<tr><td><span class="term">預約功能</span></td><td>線上預約服務或座位</td><td>適用餐飲、美容、課程等</td></tr>
+</tbody></table></div>
+
+<h3 id="s5-3"><span>5.3</span>Messaging API 與 LIFF</h3>
+<p>要自動化或串接自家系統時，在後台「設定 → Messaging API」啟用，並到 <a href="https://developers.line.biz/">https://developers.line.biz/</a> 建立 <span class="term">Channel</span>。</p>
+<ul>
+<li><span class="term">Messaging API</span>：以程式自動回覆、依顧客行為推送訊息，或串接訂單與會員系統。接收訊息的伺服器網址設定在 <code>Webhook URL</code>，例如 <code>https://example.com/line/webhook</code>。</li>
+<li><span class="term">LIFF</span>（LINE Front-end Framework）：在LINE裡開啟網頁，例如會員註冊、點餐、表單，並取得使用者的LINE身分。網頁初始化時呼叫 <code>liff.init({ liffId })</code>。</li>
+<li>沒有工程人力時，可改用第三方CRM或聊天機器人平台。</li>
+</ul>
+<div class="note"><b>注意</b>啟用 Webhook 後，<span class="key">後台自動回應與程式回覆可能同時觸發</span>，請先決定由哪一邊回覆，避免同一則訊息被回兩次。</div>
+</section>
+
+<section id="s6">
+<h2><span>6</span>方案與費用</h2>
+<p>LINE於2026年11月1日調整價格：<span class="key">中用量月費改為1,000元、高用量改為1,400元</span>（未稅），輕用量仍免費，各方案免費則數不變。</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>方案</th><th>月費（未稅）</th><th>每月免費則數</th><th>加購</th></tr></thead>
+<tbody>
+<tr><td>輕用量</td><td>0元</td><td>200則</td><td>不可加購</td></tr>
+<tr><td>中用量</td><td>1,000元（原800元）</td><td>3,000則</td><td>不可加購</td></tr>
+<tr><td>高用量</td><td>1,400元（原1,200元）</td><td>6,000則</td><td>第1–50,000則每則0.2元；第50,001則起每則0.15元</td></tr>
+</tbody></table></div>
+<figure>
+<div class="shot"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NzAgMjg2IiB3aWR0aD0iNzcwIiBoZWlnaHQ9IjI4NiI+PHRpdGxlPuioiuaBr+WJh+aVuOioiOeul+aWueW8jzwvdGl0bGU+PHN0eWxlPgp0ZXh0e2ZpbGw6IzFkMjQyMDtmb250LWZhbWlseTonTm90byBTYW5zIFRDJywnUGluZ0ZhbmcgVEMnLCdNaWNyb3NvZnQgSmhlbmdIZWknLCdIZWl0aSBUQycsc2Fucy1zZXJpZjtmb250LXNpemU6MTNweH0KLm17ZmlsbDojNWY2ODYzO2ZvbnQtc2l6ZToxMS41cHh9LnN7Zm9udC1zaXplOjExLjVweH0uYntmb250LXdlaWdodDo3MDB9Lmh7Zm9udC1zaXplOjE1cHg7Zm9udC13ZWlnaHQ6NzAwfQouY3t0ZXh0LWFuY2hvcjptaWRkbGV9LmV7dGV4dC1hbmNob3I6ZW5kfQoubG57ZmlsbDpub25lO3N0cm9rZTojYTliMmFkO3N0cm9rZS13aWR0aDoxLjI1fS5sbjF7ZmlsbDpub25lO3N0cm9rZTojYTliMmFkO3N0cm9rZS13aWR0aDoxfQouZ3J7ZmlsbDpub25lO3N0cm9rZTojZTJlNmUzfS5hY3tmaWxsOiNlM2Y3ZWE7c3Ryb2tlOiMwNmM3NTU7c3Ryb2tlLXdpZHRoOjJ9LmFjMXtmaWxsOiNlM2Y3ZWE7c3Ryb2tlOiMwNmM3NTU7c3Ryb2tlLXdpZHRoOjEuMjV9Ci50bntmaWxsOiNlZWYyZWZ9LmFze2ZpbGw6I2UzZjdlYX0uZG90e2ZpbGw6I2RmZTNlMH0uYXJye2ZpbGw6I2E5YjJhZH0ub257ZmlsbDojMDZjNzU1fS5yaW5ne2ZpbGw6bm9uZTtzdHJva2U6IzA2Yzc1NTtzdHJva2Utd2lkdGg6MS4yNX0KLmJpZ3tmb250LXNpemU6MjJweDtmb250LXdlaWdodDo3MDB9LnQxNntmb250LXNpemU6MTZweDtmb250LXdlaWdodDo3MDB9LmJsdWV7ZmlsbDojMjM0OGM4fQo8L3N0eWxlPjxyZWN0IHg9IjAuMCIgeT0iMC4wIiB3aWR0aD0iNzcwLjAiIGhlaWdodD0iMjg2LjAiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCBjbGFzcz0ibG4iIHg9IjI0IiB5PSIyNCIgd2lkdGg9IjE5MCIgaGVpZ2h0PSI4MCIgcng9IjEwIi8+PHRleHQgY2xhc3M9ImMgbSIgeD0iMTE5IiB5PSI1MiI+5aW95Y+L5Lq65pW4PC90ZXh0Pjx0ZXh0IGNsYXNzPSJjIGJpZyIgeD0iMTE5IiB5PSI4NCI+MSwwMDAg5Lq6PC90ZXh0Pgo8dGV4dCBjbGFzcz0iYyBiaWciIHg9IjI1MiIgeT0iNzQiPsOXPC90ZXh0Pgo8cmVjdCBjbGFzcz0ibG4iIHg9IjI5MCIgeT0iMjQiIHdpZHRoPSIxOTAiIGhlaWdodD0iODAiIHJ4PSIxMCIvPjx0ZXh0IGNsYXNzPSJjIG0iIHg9IjM4NSIgeT0iNTIiPueZvOmAgeasoeaVuDwvdGV4dD48dGV4dCBjbGFzcz0iYyBiaWciIHg9IjM4NSIgeT0iODQiPjEg5qyhPC90ZXh0Pgo8dGV4dCBjbGFzcz0iYyBiaWciIHg9IjUxOCIgeT0iNzQiPu+8nTwvdGV4dD4KPHJlY3QgY2xhc3M9ImFjIiB4PSI1NTYiIHk9IjI0IiB3aWR0aD0iMTkwIiBoZWlnaHQ9IjgwIiByeD0iMTAiLz48dGV4dCBjbGFzcz0iYyBtIiB4PSI2NTEiIHk9IjUyIj7oqIjlhaXnmoToqIrmga/liYfmlbg8L3RleHQ+PHRleHQgY2xhc3M9ImMgYmlnIiB4PSI2NTEiIHk9Ijg0Ij4xLDAwMCDliYc8L3RleHQ+Cjx0ZXh0IGNsYXNzPSJjIG0iIHg9IjM4NSIgeT0iMTMwIj7lkIzkuIDmrKHnvqTnmbzmlL7kuoYz5YCL6KiK5oGv5qGG77yM5q+P5L2N5aW95Y+L5LuN5Y+q566XMeWJhzwvdGV4dD4KPHJlY3QgY2xhc3M9ImxuIiB4PSIyNCIgeT0iMTUwIiB3aWR0aD0iMzUzIiBoZWlnaHQ9IjExMiIgcng9IjEwIi8+Cjx0ZXh0IGNsYXNzPSJiIiB4PSI0NCIgeT0iMTc4Ij7oqIjlhaXliYfmlbg8L3RleHQ+Cjx0ZXh0IHg9IjQ0IiB5PSIyMDQiPue+pOeZvOioiuaBr++8iOWQq+WIhuecvue+pOeZvO+8iTwvdGV4dD4KPHRleHQgeD0iNDQiIHk9IjIyOCI+TWVzc2FnaW5nIEFQSSDkuLvli5XmjqjpgIHnmoToqIrmga88L3RleHQ+CjxyZWN0IGNsYXNzPSJhYzEiIHg9IjM5MyIgeT0iMTUwIiB3aWR0aD0iMzUzIiBoZWlnaHQ9IjExMiIgcng9IjEwIi8+Cjx0ZXh0IGNsYXNzPSJiIiB4PSI0MTMiIHk9IjE3OCI+5LiN6KiI5YWl5YmH5pW4PC90ZXh0Pgo8dGV4dCB4PSI0MTMiIHk9IjIwNCI+5Yqg5YWl5aW95Y+L55qE5q2h6L+O6KiK5oGvPC90ZXh0Pgo8dGV4dCB4PSI0MTMiIHk9IjIyOCI+6Ieq5YuV5Zue5oeJ44CB5LiA5bCN5LiA6IGK5aSp5Zue6KaGPC90ZXh0Pgo8dGV4dCB4PSI0MTMiIHk9IjI1MiI+TElORSBWT09NIOiyvOaWhzwvdGV4dD48L3N2Zz4=" alt="訊息則數計算：好友人數1,000人乘以發送次數1次等於1,000則；群發與API推送計入，歡迎訊息、自動回應、一對一聊天與LINE VOOM不計入" width="770" height="286" loading="lazy"></div>
+<figcaption><b>圖6-1</b>訊息則數的計算方式</figcaption>
+<p class="hint">手機上可左右滑動，或點圖放大。</p>
+</figure>
+<p>選擇方案時，每月預計發送200則以內選輕用量，3,000則以內選中用量，超過或需要加購則選高用量。若想控制費用，可改用分眾群發、把日常內容放在LINE VOOM；符合資格的商家也可透過LINE商家俱樂部申請訊息費折抵。</p>
+<div class="note"><b>注意</b>以上價格整理自LINE台灣官方公告及代理商文章，撰寫時未能直接開啟官方價格頁核對。<span class="key">付費前請以 <a href="https://tw.linebiz.com/column/LINEOA-2026-Price-Plan/">LINE Biz-Solutions 官方公告</a> 為準。</span></div>
+</section>
+
+<section id="s7">
+<h2><span>7</span>經營實務</h2>
+
+<h3 id="s7-1"><span>7.1</span>增加好友</h3>
+<ul>
+<li>門市：櫃台立牌、桌貼、收據與包裝印上QR Code，搭配「加好友送小菜」之類的當場優惠。</li>
+<li>線上：官網、Facebook、Instagram、Google商家檔案放加入好友的連結，格式為 <code>https://lin.ee/xxxxxxx</code>，可在後台「增加好友工具」取得。</li>
+<li>廣告：預算許可時，可在<span class="term">LINE廣告</span>選擇「增加好友」目標投放。</li>
+<li>推薦：舉辦「推薦好友加入，雙方各得一張券」的活動。</li>
+</ul>
+
+<h3 id="s7-2"><span>7.2</span>發送頻率與時段</h3>
+<ul>
+<li>群發以<span class="key">每週1到2次</span>為宜，不要天天發。</li>
+<li>發送時段選在對象會看手機的時間，例如中午12點到1點、晚上8點到10點。</li>
+<li>優惠訊息不要連續出現，中間穿插新品介紹、使用教學等內容。</li>
+<li>一則訊息只放一個主要按鈕。</li>
+</ul>
+<figure>
+<div class="shot"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgNDQgNzYwIDQyNCIgd2lkdGg9Ijc2MCIgaGVpZ2h0PSI0MjQiPjx0aXRsZT7liIbnnL7nvqTnmbzvvJrlhYjnr6npgbjlsI3osaHvvIzlho3poJDntITlnKjlpb3lj4vluLjnnIvmiYvmqZ/nmoTmmYLmrrU8L3RpdGxlPjxzdHlsZT4KdGV4dHtmaWxsOiMxZDI0MjA7Zm9udC1mYW1pbHk6J05vdG8gU2FucyBUQycsJ1BpbmdGYW5nIFRDJywnTWljcm9zb2Z0IEpoZW5nSGVpJywnSGVpdGkgVEMnLHNhbnMtc2VyaWY7Zm9udC1zaXplOjEzcHh9Ci5te2ZpbGw6IzVmNjg2Mztmb250LXNpemU6MTEuNXB4fS5ze2ZvbnQtc2l6ZToxMS41cHh9LmJ7Zm9udC13ZWlnaHQ6NzAwfS5oe2ZvbnQtc2l6ZToxNXB4O2ZvbnQtd2VpZ2h0OjcwMH0KLmN7dGV4dC1hbmNob3I6bWlkZGxlfS5le3RleHQtYW5jaG9yOmVuZH0KLmxue2ZpbGw6bm9uZTtzdHJva2U6I2E5YjJhZDtzdHJva2Utd2lkdGg6MS4yNX0ubG4xe2ZpbGw6bm9uZTtzdHJva2U6I2E5YjJhZDtzdHJva2Utd2lkdGg6MX0KLmdye2ZpbGw6bm9uZTtzdHJva2U6I2UyZTZlM30uYWN7ZmlsbDojZTNmN2VhO3N0cm9rZTojMDZjNzU1O3N0cm9rZS13aWR0aDoyfS5hYzF7ZmlsbDojZTNmN2VhO3N0cm9rZTojMDZjNzU1O3N0cm9rZS13aWR0aDoxLjI1fQoudG57ZmlsbDojZWVmMmVmfS5hc3tmaWxsOiNlM2Y3ZWF9LmRvdHtmaWxsOiNkZmUzZTB9LmFycntmaWxsOiNhOWIyYWR9Lm9ue2ZpbGw6IzA2Yzc1NX0ucmluZ3tmaWxsOm5vbmU7c3Ryb2tlOiMwNmM3NTU7c3Ryb2tlLXdpZHRoOjEuMjV9Ci5iaWd7Zm9udC1zaXplOjIycHg7Zm9udC13ZWlnaHQ6NzAwfS50MTZ7Zm9udC1zaXplOjE2cHg7Zm9udC13ZWlnaHQ6NzAwfS5ibHVle2ZpbGw6IzIzNDhjOH0KPC9zdHlsZT48cmVjdCB4PSIwLjAiIHk9IjQ0LjAiIHdpZHRoPSI3NjAuMCIgaGVpZ2h0PSI0MjQuMCIgZmlsbD0iI2ZmZmZmZiIvPgo8cmVjdCBjbGFzcz0ibG4iIHg9IjI0IiB5PSI0OCIgd2lkdGg9IjcxMiIgaGVpZ2h0PSI0MTIiIHJ4PSIxMCIvPjxsaW5lIGNsYXNzPSJnciIgeDE9IjI0IiB5MT0iODQiIHgyPSI3MzYiIHkyPSI4NCIvPgo8dGV4dCBjbGFzcz0ibSIgeD0iNDQiIHk9IjcxIj5tYW5hZ2VyLmxpbmUuYml6IC8g576k55m86KiK5oGvIC8g5bu656uLPC90ZXh0Pgo8dGV4dCBjbGFzcz0iaCIgeD0iNTYiIHk9IjEyMCI+5bu656uL576k55m86KiK5oGvPC90ZXh0Pgo8dGV4dCBjbGFzcz0iYiIgeD0iNTYiIHk9IjE2MiI+5YKz6YCB5bCN6LGhPC90ZXh0Pgo8Y2lyY2xlIGNsYXNzPSJsbiIgY3g9IjIwOCIgY3k9IjE1NyIgcj0iNyIvPjx0ZXh0IHg9IjIyNCIgeT0iMTYyIj7miYDmnInlpb3lj4s8L3RleHQ+CjxjaXJjbGUgY2xhc3M9InJpbmciIGN4PSIyMDgiIGN5PSIxODciIHI9IjciLz48Y2lyY2xlIGNsYXNzPSJvbiIgY3g9IjIwOCIgY3k9IjE4NyIgcj0iMy41Ii8+PHRleHQgY2xhc3M9ImIiIHg9IjIyNCIgeT0iMTkyIj7nr6npgbjnm67mqJk8L3RleHQ+CjxnIGNsYXNzPSJ0biI+PHJlY3QgeD0iMjI0IiB5PSIyMDYiIHdpZHRoPSI1MiIgaGVpZ2h0PSIyNCIgcng9IjEyIi8+PHJlY3QgeD0iMjg0IiB5PSIyMDYiIHdpZHRoPSI3NiIgaGVpZ2h0PSIyNCIgcng9IjEyIi8+PHJlY3QgeD0iMzY4IiB5PSIyMDYiIHdpZHRoPSI2MCIgaGVpZ2h0PSIyNCIgcng9IjEyIi8+PHJlY3QgeD0iNDM2IiB5PSIyMDYiIHdpZHRoPSI5MiIgaGVpZ2h0PSIyNCIgcng9IjEyIi8+PC9nPgo8dGV4dCBjbGFzcz0iYyBzIiB4PSIyNTAiIHk9IjIyMiI+5aWz5oCnPC90ZXh0Pjx0ZXh0IGNsYXNzPSJjIHMiIHg9IjMyMiIgeT0iMjIyIj4yNeKAkzM05q2yPC90ZXh0Pjx0ZXh0IGNsYXNzPSJjIHMiIHg9IjM5OCIgeT0iMjIyIj7lj7DkuK3luII8L3RleHQ+PHRleHQgY2xhc3M9ImMgcyIgeD0iNDgyIiB5PSIyMjIiPuaomeexpO+8muW4uOWuojwvdGV4dD4KPGxpbmUgY2xhc3M9ImdyIiB4MT0iNTYiIHkxPSIyNDYiIHgyPSI3MDQiIHkyPSIyNDYiLz4KPHRleHQgY2xhc3M9ImIiIHg9IjU2IiB5PSIyNzYiPuWCs+mAgeaZgumWkzwvdGV4dD4KPGNpcmNsZSBjbGFzcz0ibG4iIGN4PSIyMDgiIGN5PSIyNzEiIHI9IjciLz48dGV4dCB4PSIyMjQiIHk9IjI3NiI+56uL5Y2z5YKz6YCBPC90ZXh0Pgo8Y2lyY2xlIGNsYXNzPSJyaW5nIiBjeD0iMjA4IiBjeT0iMzAxIiByPSI3Ii8+PGNpcmNsZSBjbGFzcz0ib24iIGN4PSIyMDgiIGN5PSIzMDEiIHI9IjMuNSIvPjx0ZXh0IGNsYXNzPSJiIiB4PSIyMjQiIHk9IjMwNiI+6aCQ57SE5YKz6YCBPC90ZXh0Pgo8cmVjdCBjbGFzcz0ibG4xIiB4PSIzMTYiIHk9IjI4OCIgd2lkdGg9IjE3NiIgaGVpZ2h0PSIyNiIgcng9IjYiLz48dGV4dCB4PSIzMjgiIHk9IjMwNiI+MjAyNi8xMi8yMCAxMjowMDwvdGV4dD4KPHRleHQgY2xhc3M9ImIiIHg9IjU2IiB5PSIzNjIiPuioiuaBr+WFp+WuuTwvdGV4dD4KPHJlY3QgY2xhc3M9ImxuMSIgeD0iMjAwIiB5PSIzMzAiIHdpZHRoPSIxNTAiIGhlaWdodD0iNTYiIHJ4PSI4Ii8+PHRleHQgY2xhc3M9ImMgYiIgeD0iMjc1IiB5PSIzNTQiPuioiuaBr+ahhiAxPC90ZXh0Pjx0ZXh0IGNsYXNzPSJjIG0iIHg9IjI3NSIgeT0iMzc0Ij7lnJbniYfvvIjlkKvpgKPntZDvvIk8L3RleHQ+CjxyZWN0IGNsYXNzPSJsbjEiIHg9IjM2NiIgeT0iMzMwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjU2IiByeD0iOCIvPjx0ZXh0IGNsYXNzPSJjIGIiIHg9IjQ0MSIgeT0iMzU0Ij7oqIrmga/moYYgMjwvdGV4dD48dGV4dCBjbGFzcz0iYyBtIiB4PSI0NDEiIHk9IjM3NCI+5paH5a2X6Kqq5piOPC90ZXh0Pgo8cmVjdCBjbGFzcz0ibG4xIiB4PSI1MzIiIHk9IjMzMCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSI1NiIgcng9IjgiIHN0cm9rZS1kYXNoYXJyYXk9IjQgNCIvPjx0ZXh0IGNsYXNzPSJjIG0gYiIgeD0iNjA3IiB5PSIzNTQiPuioiuaBr+ahhiAzPC90ZXh0Pjx0ZXh0IGNsYXNzPSJjIG0iIHg9IjYwNyIgeT0iMzc0Ij7pgbjnlKg8L3RleHQ+Cjx0ZXh0IGNsYXNzPSJtIiB4PSI1NiIgeT0iNDMyIj7oqIrmga/liYfmlbjvvJ3nr6npgbjlvoznmoTkurrmlbggw5cgMTwvdGV4dD4KPHJlY3QgY2xhc3M9ImxuIiB4PSI0NTIiIHk9IjQxMCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIzNCIgcng9IjgiLz48dGV4dCBjbGFzcz0iYyIgeD0iNTEyIiB5PSI0MzIiPua4rOippuWCs+mAgTwvdGV4dD4KPHJlY3QgY2xhc3M9ImFjIiB4PSI1ODQiIHk9IjQxMCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIzNCIgcng9IjgiLz48dGV4dCBjbGFzcz0iYyBiIiB4PSI2NDQiIHk9IjQzMiI+6aCQ57SEPC90ZXh0Pgo8L3N2Zz4=" alt="建立群發訊息模擬畫面：傳送對象選篩選目標（女性、25到34歲、台中市、標籤常客），傳送時間選預約，三個訊息框，以及測試傳送與預約按鈕" width="760" height="424" loading="lazy"></div>
+<figcaption><b>圖7-1</b>建立群發訊息：設定分眾對象與預約時間（模擬畫面）</figcaption>
+<p class="hint">手機上可左右滑動，或點圖放大。</p>
+</figure>
+<div class="note tip"><b>建議</b>正式發送前，先按「測試傳送」發到管理員手機，確認圖片與連結都正確。</div>
+
+<h3 id="s7-3"><span>7.3</span>數據檢視</h3>
+<p>後台「分析」頁每月看一次，重點指標如下：</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>指標</th><th>看什麼</th><th>數字不好時</th></tr></thead>
+<tbody>
+<tr><td><span class="term">目標好友數</span></td><td>實際收得到訊息的人數</td><td>檢查各導流管道</td></tr>
+<tr><td><span class="term">封鎖率</span></td><td>訊息是否造成打擾</td><td>降低頻率、改用分眾</td></tr>
+<tr><td><span class="term">開封率</span></td><td>第一眼是否吸引人</td><td>換發送時段、改第一句文案</td></tr>
+<tr><td><span class="term">點擊率</span></td><td>內容與按鈕的吸引力</td><td>換圖片、文案或優惠</td></tr>
+<tr><td>圖文選單點擊</td><td>哪一格最常被點</td><td>把熱門項目放在左上</td></tr>
+</tbody></table></div>
+
+<h3 id="s7-4"><span>7.4</span>避免封鎖與違規</h3>
+<div class="note"><b>注意</b>
+<span class="key">違反LINE官方帳號使用條款或廣告審查規範，帳號可能被停權。</span>請避免誇大療效、博弈、仿冒等內容；以表單蒐集會員資料時，要告知用途並符合《個人資料保護法》。
+</div>
+<p>大量發送與好友無關的廣告是被封鎖的主因，請善用分眾與標籤。</p>
+</section>
+
+<section id="s8" class="faq">
+<h2><span>8</span>常見問題</h2>
+<details><summary>一般帳號可以做生意嗎？</summary><p>可以。功能和認證帳號大致相同，只是在LINE裡搜尋不到，要靠QR Code或ID讓顧客加入。</p></details>
+<details><summary>帳號名稱可以改嗎？</summary><p>一般帳號可在後台修改，改完需等待審核；認證帳號改名要重新送審。</p></details>
+<details><summary>管理員離職了怎麼辦？</summary><p>平時就設定至少兩位管理員。人員離職時，到「設定 → 權限管理」移除權限。</p></details>
+<details><summary>被封鎖後還能聯絡對方嗎？</summary><p>不能。封鎖的好友收不到任何訊息，只能等對方自行解除。</p></details>
+<details><summary>當月免費則數用完會怎樣？</summary><p>輕用量與中用量用完就無法再群發，要等下個月或升級方案；一對一聊天與自動回應不受影響。</p></details>
+<details><summary>個人帳號能直接轉成官方帳號嗎？</summary><p>不行，兩者是不同系統，要另外申請官方帳號，好友也需重新累積。</p></details>
+</section>
+
+<section id="s9">
+<h2><span>9</span>上線前檢核表</h2>
+<p>以下項目完成後，再開始對外宣傳。</p>
+<div class="prog"><i><u id="bar"></u></i><span id="cnt">已完成 0 / 9</span><button type="button" id="clr">全部清除</button></div>
+<ul class="check" id="list">
+<li><label><input type="checkbox" id="c1"><span>帳號名稱、大頭貼、封面、狀態消息</span></label></li>
+<li><label><input type="checkbox" id="c2"><span>基本檔案：營業時間、地址、電話、官網</span></label></li>
+<li><label><input type="checkbox" id="c3"><span>加入好友的歡迎訊息，含一個可點的動作</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>常見問題的關鍵字自動回應</span></label></li>
+<li><label><input type="checkbox" id="c5"><span>圖文選單上線，每一格都點過測試</span></label></li>
+<li><label><input type="checkbox" id="c6"><span>至少兩位管理員，App通知已開啟</span></label></li>
+<li><label><input type="checkbox" id="c7"><span>門市與線上的加好友QR Code、連結已放好</span></label></li>
+<li><label><input type="checkbox" id="c8"><span>依預估訊息量選定方案</span></label></li>
+<li><label><input type="checkbox" id="c9"><span>第一個月的群發排程</span></label></li>
+</ul>
+<p class="ver">勾選紀錄只存在這台裝置的瀏覽器。</p>
+</section>
+
+<section id="refs" class="refs">
+<h2>參考資料</h2>
+<ul>
+<li>LINE Official Account Manager：<a href="https://manager.line.biz/">https://manager.line.biz/</a></li>
+<li>LINE Developers：<a href="https://developers.line.biz/">https://developers.line.biz/</a></li>
+<li>2026年 LINE 官方帳號方案價格調整（LINE Biz-Solutions）：<a href="https://tw.linebiz.com/column/LINEOA-2026-Price-Plan/">https://tw.linebiz.com/column/LINEOA-2026-Price-Plan/</a></li>
+<li>2026 LINE 官方帳號費用調整說明（LINE 商家教育平台）：<a href="https://smb-education.landpress.line.me/oa-online-ppr/">https://smb-education.landpress.line.me/oa-online-ppr/</a></li>
+<li>LINE 收費怎麼計算？（龐果設計）：<a href="https://www.pongo.com.tw/line-official-account-pricing/">https://www.pongo.com.tw/line-official-account-pricing/</a></li>
+<li>LINE 官方帳號漲價 2026/11/1 生效（Timezone）：<a href="https://timezone.com.tw/insight/line-oa-price-2026-11/">https://timezone.com.tw/insight/line-oa-price-2026-11/</a></li>
+</ul>
+<footer>本手冊為非官方整理，LINE為其所有者之商標。內容以2026年12月時的資料為準，功能與價格如有變動，以LINE官方公告為準。</footer>
+</section>
+
+</main>
+</div>
+
+<button type="button" id="fab" aria-controls="toc" aria-expanded="false"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>目錄</button>
+<div id="scrim"></div>
+<div id="zoom" role="dialog" aria-label="放大圖片"><button type="button" id="zclose">關閉</button><img id="zimg" alt=""></div>
+
+<script>
+{
+  const toc = document.getElementById('toc'), fab = document.getElementById('fab'), scrim = document.getElementById('scrim');
+  const setOpen = o => { toc.classList.toggle('open', o); scrim.classList.toggle('open', o); fab.setAttribute('aria-expanded', o); };
+  fab.addEventListener('click', () => setOpen(true));
+  scrim.addEventListener('click', () => setOpen(false));
+  document.getElementById('tocclose').addEventListener('click', () => setOpen(false));
+  toc.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+
+  const links = [...toc.querySelectorAll('a')];
+  const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const mark = () => {
+    let cur = targets[0];
+    for (const t of targets) if (t.getBoundingClientRect().top < 120) cur = t;
+    links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur.id));
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+
+  const zoom = document.getElementById('zoom'), zimg = document.getElementById('zimg');
+  const closeZoom = () => zoom.classList.remove('open');
+  document.querySelectorAll('.shot img').forEach(im => im.addEventListener('click', () => { zimg.src = im.src; zimg.alt = im.alt; zoom.classList.add('open'); }));
+  document.getElementById('zclose').addEventListener('click', closeZoom);
+  zoom.addEventListener('click', e => { if (e.target === zoom) closeZoom(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { closeZoom(); setOpen(false); } });
+
+  const boxes = [...document.querySelectorAll('#list input')], KEY = 'line-oa-checklist';
+  const show = () => {
+    const n = boxes.filter(b => b.checked).length;
+    document.getElementById('bar').style.width = (n / boxes.length * 100) + '%';
+    document.getElementById('cnt').textContent = '已完成 ' + n + ' / ' + boxes.length;
+  };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(boxes.map(b => b.checked))); } catch (e) {} };
+  try { const s = JSON.parse(localStorage.getItem(KEY) || '[]'); boxes.forEach((b, i) => { b.checked = !!s[i]; }); } catch (e) {}
+  boxes.forEach(b => b.addEventListener('change', () => { save(); show(); }));
+  document.getElementById('clr').addEventListener('click', () => { boxes.forEach(b => { b.checked = false; }); save(); show(); });
+  show();
+}
+</script>
+</body>
+</html>
