@@ -1,4 +1,4 @@
-# AI
+# AI土建工程應用•作品輯
 AI Skill 生成報告的儲存知識庫
 
 首頁（文件總覽）：[https://cschangtw.github.io/AI/](https://cschangtw.github.io/AI/index.html)
