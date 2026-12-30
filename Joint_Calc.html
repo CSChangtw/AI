@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>木工轉角切割法｜任意夾角放樣計算器</title>
+<style>
+  :root {
+    --bg: #0b1829;
+    --panel: #102442;
+    --panel-2: #142c50;
+    --grid: #182e4a;
+    --border: #254873;
+    --gold: #f5c84b;
+    --emerald: #34d399;
+    --cyan: #38bdf8;
+    --coral: #fb7185;
+    --text: #f8fafc;
+    --muted: #9db2cc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Inter", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    background-image:
+      linear-gradient(to right, rgba(24,46,74,.65) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(24,46,74,.65) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 18px 16px 36px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--panel);
+    border: 1px solid rgba(52,211,153,.6);
+    padding: 6px 14px 6px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--emerald);
+  }
+  .brand-dot {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--emerald); color: var(--bg);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 900;
+  }
+  h1 {
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  h1 span { color: var(--gold); }
+  .grid-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 880px) {
+    .grid-main { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: rgba(16, 36, 66, 0.94);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.28);
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge-ok { background: rgba(52,211,153,.18); color: var(--emerald); border: 1px solid rgba(52,211,153,.5); }
+  .badge-warn { background: rgba(245,200,75,.18); color: var(--gold); border: 1px solid rgba(245,200,75,.5); }
+  .badge-danger { background: rgba(251,113,133,.18); color: var(--coral); border: 1px solid rgba(251,113,133,.5); }
+
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 430px;
+    background: #081322;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  canvas { display: block; width: 100%; height: 100%; }
+
+  .anim-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    background: var(--panel-2);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    transition: transform .1s ease, opacity .15s ease, background .15s ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--emerald); color: #062118; }
+  .btn-gold { background: var(--gold); color: #1f1703; }
+  .btn-ghost {
+    background: rgba(255,255,255,.07);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost.active {
+    background: var(--cyan);
+    color: #061b29;
+    border-color: var(--cyan);
+  }
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .control-group {
+    margin-bottom: 14px;
+  }
+  .control-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .control-label strong {
+    color: var(--text);
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--emerald);
+    height: 6px;
+    cursor: pointer;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .kpi {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .kpi-lbl { font-size: 12px; color: var(--muted); }
+  .kpi-val {
+    font-size: 20px;
+    font-weight: 800;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .table-wrap {
+    overflow-x: auto;
+    margin-top: 14px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  th, td {
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid rgba(37,72,115,.65);
+  }
+  th {
+    color: var(--gold);
+    font-weight: 700;
+    background: rgba(8,19,34,.55);
+  }
+  .formula-strip {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .formula-box {
+    background: rgba(8,19,34,.75);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--cyan);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .formula-box code {
+    display: block;
+    margin-top: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--emerald);
+    color: #062118;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 50;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <div class="brand"><span class="brand-dot">✓</span> AI土建工程應用</div>
+      <h1 style="margin-top:8px;">木工轉角切割法｜<span>任意夾角放樣計算器</span></h1>
+    </div>
+    <button id="copyBtn" class="btn btn-gold" type="button">複製放樣數據</button>
+  </header>
+
+  <div class="grid-main">
+    <!-- Left: Interactive Canvas Diagram -->
+    <section class="card">
+      <div class="card-title">
+        <span>即時幾何放樣與折轉模擬</span>
+        <span id="statusBadge" class="badge badge-ok">推薦範圍 60°~135°</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="geomCanvas"></canvas>
+      </div>
+      <div class="anim-bar">
+        <button id="playBtn" class="btn btn-primary" type="button">播放折轉</button>
+        <button id="flatBtn" class="btn btn-ghost" type="button">劃線圖 (0%)</button>
+        <button id="foldBtn" class="btn btn-ghost" type="button">接合圖 (100%)</button>
+        <div style="flex:1; min-width:140px; display:flex; align-items:center; gap:8px;">
+          <input id="foldSlider" type="range" min="0" max="100" value="0" aria-label="折轉進度">
+          <span id="foldPct" style="font-size:12px; font-weight:700; min-width:38px; text-align:right; color:var(--cyan);">0%</span>
+        </div>
+      </div>
+      <div class="formula-strip">
+        <div class="formula-box">
+          斜切線長度（VA = VC）
+          <code>W / (2 · sin(θ/2))</code>
+        </div>
+        <div class="formula-box" style="border-left-color:var(--emerald);">
+          三段等長台階（AB = CD = DE）
+          <code>W / (2 · sin θ)</code>
+        </div>
+        <div class="formula-box" style="border-left-color:var(--coral);">
+          總廢料面積（兩區合計）
+          <code>W² · cot(θ/2)</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Controls & Readouts -->
+    <section class="card">
+      <div class="card-title"><span>參數設定</span><span id="alphaTag" class="badge badge-ok">旋轉角 α = 60°</span></div>
+      <div class="preset-row" id="presetRow">
+        <button class="btn btn-ghost" data-angle="60" type="button">60°</button>
+        <button class="btn btn-ghost" data-angle="90" type="button">90°</button>
+        <button class="btn btn-ghost active" data-angle="120" type="button">120°</button>
+        <button class="btn btn-ghost" data-angle="135" type="button">135°</button>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span>目標完成內夾角 θ</span>
+          <strong id="angleVal">120°</strong>
+        </div>
+        <input id="angleSlider" type="range" min="35" max="165" step="1" value="120">
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span>木板寬度 W</span>
+          <strong id="widthVal">10.0 cm</strong>
+        </div>
+        <input id="widthSlider" type="range" min="2" max="40" step="0.5" value="10">
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span>鋸路厚度補償 k（往廢料側外切）</span>
+          <strong id="kerfVal">2.5 mm</strong>
+        </div>
+        <input id="kerfSlider" type="range" min="0" max="5" step="0.5" value="2.5">
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-lbl">斜切線 VA / VC</div>
+          <div class="kpi-val" id="kpiVA" style="color:var(--cyan);">5.77 cm</div>
+          <div class="kpi-sub" id="kpiVASub">0.577 W｜角平分線 60.0°</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">台階 AB = CD = DE</div>
+          <div class="kpi-val" id="kpiAB" style="color:var(--emerald);">5.77 cm</div>
+          <div class="kpi-sub" id="kpiABSub">0.577 W｜傾角 -30.0°</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">總廢料面積</div>
+          <div class="kpi-val" id="kpiWaste" style="color:var(--coral);">57.7 cm²</div>
+          <div class="kpi-sub" id="kpiWasteSub">0.577 W²</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">膠合接觸長 / 增益</div>
+          <div class="kpi-val" id="kpiGlue" style="color:var(--gold);">17.32 cm</div>
+          <div class="kpi-sub" id="kpiGlueSub">較純斜接 +50.0%</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>控制點</th>
+              <th>座標 (x, y)</th>
+              <th>比例 (W)</th>
+            </tr>
+          </thead>
+          <tbody id="coordBody"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:10px; font-size:12px; color:var(--muted);" id="cutTotalLine"></div>
+    </section>
+  </div>
+</div>
+<div id="toast" class="toast">已複製放樣計算結果</div>
+
+<script>
+(function () {
+  const canvas = document.getElementById("geomCanvas");
+  const ctx = canvas.getContext("2d");
+
+  const angleSlider = document.getElementById("angleSlider");
+  const widthSlider = document.getElementById("widthSlider");
+  const kerfSlider = document.getElementById("kerfSlider");
+  const foldSlider = document.getElementById("foldSlider");
+  const playBtn = document.getElementById("playBtn");
+  const flatBtn = document.getElementById("flatBtn");
+  const foldBtn = document.getElementById("foldBtn");
+  const copyBtn = document.getElementById("copyBtn");
+  const presetBtns = Array.from(document.querySelectorAll("#presetRow button"));
+  const toastEl = document.getElementById("toast");
+
+  let animId = null;
+  let animDir = 1;
+  let isPlaying = false;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toastEl.classList.remove("show"), 1800);
+  }
+
+  function compute(thetaDeg, W, kerfMm) {
+    const theta = thetaDeg * Math.PI / 180;
+    const alpha = Math.PI - theta;
+    const phi = theta / 2;
+    const cotPhi = 1 / Math.tan(phi);
+    const sinTheta = Math.sin(theta);
+    const cosAlpha = Math.cos(alpha);
+    const sinAlpha = Math.sin(alpha);
+
+    const V = [0, 0];
+    const A = [W / 2, (W / 2) * cotPhi];
+    const C = [W / 2, -(W / 2) * cotPhi];
+
+    const yB = (W / 2 - W * cosAlpha) / sinAlpha;
+    const B = [W, yB];
+
+    const rot = (p, ang) => [
+      p[0] * Math.cos(ang) + p[1] * Math.sin(ang),
+      -p[0] * Math.sin(ang) + p[1] * Math.cos(ang)
+    ];
+
+    const D = rot(B, alpha);
+    const tE = (W / 2) / sinAlpha;
+    const E = [D[0] + tE * sinAlpha, D[1] + tE * cosAlpha];
+
+    const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+    const va = dist(V, A);
+    const ab = dist(A, B);
+    const de = dist(D, E);
+    const totalCut = va * 2 + ab * 2 + de;
+    const wasteArea = W * W * cotPhi;
+    const pureMiter = W / Math.sin(phi);
+    const glueLen = va + ab + de;
+    const gainPct = (glueLen / pureMiter - 1) * 100;
+    const tiltDeg = 90 - thetaDeg;
+
+    return {
+      thetaDeg, theta, alpha, alphaDeg: 180 - thetaDeg, phiDeg: thetaDeg / 2,
+      W, kerfCm: kerfMm / 10, kerfMm,
+      V, A, B, C, D, E,
+      va, ab, de, totalCut, wasteArea, pureMiter, glueLen, gainPct, tiltDeg,
+      rot
+    };
+  }
+
+  function resizeCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    canvas.width = Math.max(100, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(100, Math.floor(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function draw() {
+    const thetaDeg = parseFloat(angleSlider.value);
+    const W = parseFloat(widthSlider.value);
+    const kerfMm = parseFloat(kerfSlider.value);
+    const foldFrac = parseFloat(foldSlider.value) / 100;
+    const g = compute(thetaDeg, W, kerfMm);
+
+    // Update UI readouts
+    document.getElementById("angleVal").textContent = `${thetaDeg.toFixed(0)}°`;
+    document.getElementById("widthVal").textContent = `${W.toFixed(1)} cm`;
+    document.getElementById("kerfVal").textContent = `${kerfMm.toFixed(1)} mm`;
+    document.getElementById("foldPct").textContent = `${Math.round(foldFrac * 100)}%`;
+    document.getElementById("alphaTag").textContent = `旋轉角 α = ${g.alphaDeg.toFixed(0)}°`;
+
+    const badge = document.getElementById("statusBadge");
+    if (thetaDeg >= 60 && thetaDeg <= 135) {
+      badge.className = "badge badge-ok";
+      badge.textContent = "推薦範圍 60°~135°";
+    } else if (thetaDeg < 60) {
+      badge.className = "badge badge-warn";
+      badge.textContent = "廢料面積偏大 (<60°)";
+    } else {
+      badge.className = "badge badge-danger";
+      badge.textContent = "台階偏長/切角尖 (>135°)";
+    }
+
+    presetBtns.forEach(b => {
+      b.classList.toggle("active", Math.abs(parseFloat(b.dataset.angle) - thetaDeg) < 0.1);
+    });
+
+    document.getElementById("kpiVA").textContent = `${g.va.toFixed(2)} cm`;
+    document.getElementById("kpiVASub").textContent = `${(g.va/W).toFixed(3)} W｜平分角 ${g.phiDeg.toFixed(1)}°`;
+    document.getElementById("kpiAB").textContent = `${g.ab.toFixed(2)} cm`;
+    document.getElementById("kpiABSub").textContent = `${(g.ab/W).toFixed(3)} W｜傾角 ${g.tiltDeg >= 0 ? "+" : ""}${g.tiltDeg.toFixed(1)}°`;
+    document.getElementById("kpiWaste").textContent = `${g.wasteArea.toFixed(1)} cm²`;
+    document.getElementById("kpiWasteSub").textContent = `${(g.wasteArea/(W*W)).toFixed(3)} W²`;
+    document.getElementById("kpiGlue").textContent = `${g.glueLen.toFixed(2)} cm`;
+    document.getElementById("kpiGlueSub").textContent = `較純斜接 +${g.gainPct.toFixed(1)}%`;
+
+    document.getElementById("cutTotalLine").textContent =
+      `總鋸路長：${g.totalCut.toFixed(2)} cm（${(g.totalCut/W).toFixed(3)} W）｜鋸路補償 k=${kerfMm.toFixed(1)} mm 須沿廢料側外切`;
+
+    const pts = [
+      ["V（原點）", g.V],
+      ["A（上斜頂）", g.A],
+      ["B（上右緣）", g.B],
+      ["C（下斜頂）", g.C],
+      ["D（擋肩底）", g.D],
+      ["E（內角點）", g.E]
+    ];
+    document.getElementById("coordBody").innerHTML = pts.map(([name, p]) => `
+      <tr>
+        <td style="font-weight:700; color:#e2e8f0;">${name}</td>
+        <td>(${p[0].toFixed(2)}, ${p[1].toFixed(2)}) cm</td>
+        <td style="color:var(--cyan);">(${(p[0]/W).toFixed(3)}, ${(p[1]/W).toFixed(3)}) W</td>
+      </tr>
+    `).join("");
+
+    // Draw geometry on canvas
+    const cw = canvas.parentElement.clientWidth;
+    const ch = canvas.parentElement.clientHeight;
+    ctx.clearRect(0, 0, cw, ch);
+
+    // Subtle canvas grid
+    ctx.strokeStyle = "rgba(37,72,115,0.35)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x < cw; x += 32) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, ch); ctx.stroke();
+    }
+    for (let y = 0; y < ch; y += 32) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cw, y); ctx.stroke();
+    }
+
+    // Scale normalized units (W = 1)
+    const u = compute(thetaDeg, 1, kerfMm);
+    const curAng = u.alpha * foldFrac;
+    const topLen = Math.max(1.8, Math.max(u.A[1], u.B[1]) + 0.85);
+    const botLen = Math.max(1.8, Math.max(-u.D[1], -u.E[1]) + 0.75);
+
+    const scale = Math.min(cw / 4.2, ch / (topLen + botLen + 0.6));
+    const ox = cw * 0.34;
+    const oy = ch * (0.48 + (foldFrac * 0.03));
+
+    const toPx = (p) => [ox + p[0] * scale, oy - p[1] * scale];
+
+    // Axes & centerline
+    ctx.save();
+    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = "rgba(245,200,75,0.45)";
+    ctx.lineWidth = 1.4;
+    const cl0 = toPx([0.5, -botLen]);
+    const cl1 = toPx([0.5, topLen]);
+    ctx.beginPath(); ctx.moveTo(cl0[0], cl0[1]); ctx.lineTo(cl1[0], cl1[1]); ctx.stroke();
+    ctx.restore();
+
+    // Lower stationary board polygon
+    const lowerPoly = [u.V, u.C, u.D, u.E, [1, -botLen], [0, -botLen]];
+    ctx.beginPath();
+    lowerPoly.forEach((p, i) => {
+      const q = toPx(p);
+      if (i === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]);
+    });
+    ctx.closePath();
+    ctx.fillStyle = "rgba(52,211,153,0.22)";
+    ctx.fill();
+    ctx.strokeStyle = "#34d399";
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+
+    // Waste region when flat/partially unfolded
+    if (foldFrac < 0.99) {
+      const wa = 1 - foldFrac;
+      const wastePoly = [u.V, u.A, u.B, u.E, u.D, u.C];
+      ctx.save();
+      ctx.globalAlpha = 0.24 * wa;
+      ctx.beginPath();
+      wastePoly.forEach((p, i) => {
+        const q = toPx(p);
+        if (i === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]);
+      });
+      ctx.closePath();
+      ctx.fillStyle = "#fb7185";
+      ctx.fill();
+      ctx.restore();
+      ctx.save();
+      ctx.globalAlpha = 0.55 * wa;
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = "#fb7185";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      const bq = toPx(u.B), eq = toPx(u.E);
+      ctx.moveTo(bq[0], bq[1]); ctx.lineTo(eq[0], eq[1]); ctx.stroke();
+      ctx.restore();
+    }
+
+    // Upper rotating board polygon
+    const upperPolyRaw = [u.V, u.A, u.B, [1, topLen], [0, topLen]];
+    const upperPoly = upperPolyRaw.map(p => u.rot(p, curAng));
+    ctx.beginPath();
+    upperPoly.forEach((p, i) => {
+      const q = toPx(p);
+      if (i === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]);
+    });
+    ctx.closePath();
+    ctx.fillStyle = "rgba(245,200,75,0.24)";
+    ctx.fill();
+    ctx.strokeStyle = "#f5c84b";
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+
+    // Draw contact trajectory arcs when rotating
+    if (foldFrac > 0 && foldFrac < 1) {
+      const rA = Math.hypot(u.A[0], u.A[1]) * scale;
+      const a0 = Math.atan2(-u.A[1], u.A[0]);
+      ctx.save();
+      ctx.setLineDash([3, 4]);
+      ctx.strokeStyle = "rgba(56,189,248,0.65)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(ox, oy, rA, a0, a0 + u.alpha, false); ctx.stroke();
+      const rB = Math.hypot(u.B[0], u.B[1]) * scale;
+      const b0 = Math.atan2(-u.B[1], u.B[0]);
+      ctx.strokeStyle = "rgba(245,200,75,0.65)";
+      ctx.beginPath(); ctx.arc(ox, oy, rB, b0, b0 + u.alpha, false); ctx.stroke();
+      ctx.restore();
+    }
+
+    // Highlight finished interior angle θ
+    if (foldFrac > 0.85) {
+      const arcR = Math.min(48, scale * 0.42);
+      const startAng = Math.PI / 2 - u.alpha;
+      ctx.save();
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(ox, oy, arcR, Math.PI / 2, startAng - Math.PI / 2, true);
+      // Draw cleanly from inner edge direction down to -y
+      const vDir1 = u.rot([0, 1], u.alpha);
+      const ang1 = Math.atan2(-vDir1[1], vDir1[0]);
+      const ang2 = Math.PI / 2;
+      ctx.beginPath();
+      ctx.arc(ox, oy, arcR, ang1, ang2, false);
+      ctx.stroke();
+      const midA = (ang1 + ang2) / 2;
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "bold 13px sans-serif";
+      ctx.fillText(`θ=${thetaDeg}°`, ox + (arcR + 10) * Math.cos(midA), oy + (arcR + 10) * Math.sin(midA) + 4);
+      ctx.restore();
+    }
+
+    // Draw control points
+    const markers = [
+      ["V", u.V, "#ffffff", -18, 4],
+      ["C", u.C, "#34d399", 10, 4],
+      ["D", u.D, "#34d399", 10, 12],
+      ["E", u.E, "#34d399", 10, 4],
+      ["A", u.rot(u.A, curAng), "#38bdf8", 8, -8],
+      ["B", u.rot(u.B, curAng), "#f5c84b", 8, -8]
+    ];
+    markers.forEach(([lbl, p, col, dx, dy]) => {
+      const q = toPx(p);
+      ctx.beginPath();
+      ctx.arc(q[0], q[1], 5.2, 0, Math.PI * 2);
+      ctx.fillStyle = col;
+      ctx.fill();
+      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = "#081322";
+      ctx.stroke();
+      ctx.font = "bold 12px sans-serif";
+      ctx.fillStyle = col;
+      ctx.fillText(lbl, q[0] + dx, q[1] + dy);
+    });
+  }
+
+  function stopAnim() {
+    if (animId !== null) {
+      cancelAnimationFrame(animId);
+      animId = null;
+    }
+    isPlaying = false;
+    playBtn.textContent = "播放折轉";
+  }
+
+  function tick() {
+    let v = parseFloat(foldSlider.value);
+    v += animDir * 1.15;
+    if (v >= 100) { v = 100; animDir = -1; stopAnim(); }
+    if (v <= 0) { v = 0; animDir = 1; stopAnim(); }
+    foldSlider.value = v.toFixed(1);
+    draw();
+    if (isPlaying) animId = requestAnimationFrame(tick);
+  }
+
+  playBtn.addEventListener("click", () => {
+    if (isPlaying) { stopAnim(); return; }
+    const v = parseFloat(foldSlider.value);
+    animDir = v >= 99 ? -1 : 1;
+    isPlaying = true;
+    playBtn.textContent = "暫停";
+    animId = requestAnimationFrame(tick);
+  });
+  flatBtn.addEventListener("click", () => { stopAnim(); foldSlider.value = 0; draw(); });
+  foldBtn.addEventListener("click", () => { stopAnim(); foldSlider.value = 100; draw(); });
+  foldSlider.addEventListener("input", () => { stopAnim(); draw(); });
+  angleSlider.addEventListener("input", draw);
+  widthSlider.addEventListener("input", draw);
+  kerfSlider.addEventListener("input", draw);
+
+  presetBtns.forEach(b => {
+    b.addEventListener("click", () => {
+      angleSlider.value = b.dataset.angle;
+      draw();
+    });
+  });
+
+  copyBtn.addEventListener("click", () => {
+    const g = compute(parseFloat(angleSlider.value), parseFloat(widthSlider.value), parseFloat(kerfSlider.value));
+    const text = [
+      `木工轉角切割法｜任意夾角放樣結果`,
+      `內夾角 θ = ${g.thetaDeg}°（旋轉角 α = ${g.alphaDeg}°）、木板寬度 W = ${g.W.toFixed(1)} cm、鋸路 k = ${g.kerfMm.toFixed(1)} mm`,
+      `VA = VC = ${g.va.toFixed(2)} cm (${(g.va/g.W).toFixed(3)}W)`,
+      `AB = CD = DE = ${g.ab.toFixed(2)} cm (${(g.ab/g.W).toFixed(3)}W)`,
+      `總鋸路長 = ${g.totalCut.toFixed(2)} cm｜總廢料面積 = ${g.wasteArea.toFixed(1)} cm²`,
+      `膠合接觸長 = ${g.glueLen.toFixed(2)} cm（較純斜接 +${g.gainPct.toFixed(1)}%）`,
+      `V(${g.V[0].toFixed(2)}, ${g.V[1].toFixed(2)})  A(${g.A[0].toFixed(2)}, ${g.A[1].toFixed(2)})  B(${g.B[0].toFixed(2)}, ${g.B[1].toFixed(2)})`,
+      `C(${g.C[0].toFixed(2)}, ${g.C[1].toFixed(2)})  D(${g.D[0].toFixed(2)}, ${g.D[1].toFixed(2)})  E(${g.E[0].toFixed(2)}, ${g.E[1].toFixed(2)})`
+    ].join("\n");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast("已複製放樣數據！")).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  });
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); showToast("已複製放樣數據！"); }
+    catch (e) { showToast("請手動選取表格複製"); }
+    document.body.removeChild(ta);
+  }
+
+  window.addEventListener("resize", () => { resizeCanvas(); draw(); });
+  resizeCanvas();
+  draw();
+})();
+</script>
+</body>
+</html>
